@@ -1,0 +1,11 @@
+{
+  "name": "skillverse-local",
+  "owner": { "name": "SkillVerse" },
+  "plugins": [
+    {
+      "name": "skillverse",
+      "source": "./plugins/skillverse",
+      "description": "SkillVerse, o universo das suas skills: mapa de habilidades a partir das suas sessões do Claude Code, 100% local."
+    }
+  ]
+}

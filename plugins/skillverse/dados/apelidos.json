@@ -1,0 +1,1512 @@
+{
+ "_sobre": "Folhas: cada tecnologia e seus apelidos apontam para um conceito (nó) do universo. 'texto' são expressões regulares (sem diferenciar maiúsculas), 'cmd' é o primeiro termo de um comando, 'ext' são extensões de arquivos editados. Para incluir uma tecnologia nova, basta acrescentar aqui. \"arquivo\": padrões (regex) de caminho de arquivo, como Dockerfile ou .github/workflows/.",
+ "nos": {
+  "fund.git": {
+   "texto": [
+    "git (?:commit|merge|rebase|branch|checkout|worktree|stash)"
+   ],
+   "cmd": [
+    "git"
+   ]
+  },
+  "fund.regex": {
+   "texto": [
+    "regex",
+    "express[aã]o regular"
+   ]
+  },
+  "fund.debug": {
+   "texto": [
+    "breakpoint",
+    "debugger",
+    "stack ?trace",
+    "depura[cç][aã]o"
+   ]
+  },
+  "ux.figma": {
+   "texto": [
+    "figma"
+   ]
+  },
+  "ux.designsys": {
+   "texto": [
+    "design system",
+    "design tokens?"
+   ]
+  },
+  "front.html": {
+   "ext": [
+    ".html",
+    ".htm"
+   ]
+  },
+  "front.css": {
+   "ext": [
+    ".css",
+    ".scss",
+    ".sass",
+    ".less"
+   ],
+   "texto": [
+    "tailwind"
+   ]
+  },
+  "front.js": {
+   "ext": [
+    ".js",
+    ".mjs",
+    ".cjs",
+    ".jsx"
+   ]
+  },
+  "front.ts": {
+   "ext": [
+    ".ts",
+    ".tsx"
+   ],
+   "texto": [
+    "typescript",
+    "tsconfig"
+   ],
+   "cmd": [
+    "tsc"
+   ]
+  },
+  "front.react": {
+   "ext": [
+    ".tsx",
+    ".jsx"
+   ],
+   "texto": [
+    "react(?!\\s*native)",
+    "usestate",
+    "useeffect"
+   ]
+  },
+  "front.vue": {
+   "ext": [
+    ".vue"
+   ],
+   "texto": [
+    "vue(?:\\.js)?",
+    "nuxt"
+   ]
+  },
+  "front.build": {
+   "texto": [
+    "vite",
+    "webpack",
+    "esbuild",
+    "rollup"
+   ],
+   "cmd": [
+    "vite"
+   ],
+   "arquivo": [
+    "(^|/)(vite|webpack|rollup|esbuild)\\.config\\.[cm]?[jt]s$"
+   ]
+  },
+  "front.ssr": {
+   "texto": [
+    "next\\.?js",
+    "getserversideprops",
+    "remix"
+   ],
+   "arquivo": [
+    "(^|/)(next|nuxt)\\.config\\.[cm]?[jt]s$"
+   ]
+  },
+  "front.pwa": {
+   "texto": [
+    "service ?worker",
+    "\\bpwa\\b",
+    "manifest\\.json"
+   ]
+  },
+  "front.estado": {
+   "texto": [
+    "redux",
+    "zustand",
+    "pinia",
+    "mobx"
+   ]
+  },
+  "mobile.rn": {
+   "texto": [
+    "react native",
+    "expo",
+    "eas build"
+   ],
+   "cmd": [
+    "expo",
+    "eas"
+   ]
+  },
+  "mobile.flutter": {
+   "ext": [
+    ".dart"
+   ],
+   "texto": [
+    "flutter"
+   ],
+   "cmd": [
+    "flutter"
+   ]
+  },
+  "mobile.android": {
+   "ext": [
+    ".kt",
+    ".kts"
+   ],
+   "texto": [
+    "kotlin",
+    "android studio",
+    "gradle"
+   ],
+   "cmd": [
+    "adb",
+    "gradle",
+    "gradlew"
+   ]
+  },
+  "mobile.ios": {
+   "ext": [
+    ".swift"
+   ],
+   "texto": [
+    "swift(?:ui)?",
+    "xcode",
+    "cocoapods"
+   ],
+   "cmd": [
+    "xcodebuild",
+    "pod"
+   ]
+  },
+  "mobile.offline": {
+   "texto": [
+    "watermelon ?db",
+    "realm",
+    "indexeddb",
+    "pouchdb",
+    "rxdb",
+    "room database",
+    "core ?data",
+    "swiftdata",
+    "drift"
+   ]
+  },
+  "mobile.lojas": {
+   "texto": [
+    "play store",
+    "google play",
+    "app store",
+    "testflight"
+   ]
+  },
+  "mobile.push": {
+   "texto": [
+    "push notification",
+    "notifica[cç][aã]o push",
+    "firebase messaging",
+    "\\bfcm\\b",
+    "\\bapns\\b"
+   ]
+  },
+  "games.unity": {
+   "texto": [
+    "unity(?:3d)?"
+   ]
+  },
+  "games.unreal": {
+   "texto": [
+    "unreal"
+   ]
+  },
+  "games.godot": {
+   "ext": [
+    ".gd"
+   ],
+   "texto": [
+    "godot"
+   ]
+  },
+  "games.shaders": {
+   "ext": [
+    ".glsl",
+    ".hlsl",
+    ".wgsl"
+   ],
+   "texto": [
+    "shader"
+   ]
+  },
+  "hw.c": {
+   "ext": [
+    ".c",
+    ".h"
+   ],
+   "cmd": [
+    "gcc",
+    "make"
+   ]
+  },
+  "hw.cpp": {
+   "ext": [
+    ".cpp",
+    ".hpp",
+    ".cc"
+   ],
+   "cmd": [
+    "g++",
+    "cmake"
+   ]
+  },
+  "hw.arduino": {
+   "ext": [
+    ".ino"
+   ],
+   "texto": [
+    "arduino"
+   ]
+  },
+  "hw.esp32": {
+   "texto": [
+    "esp32",
+    "esp8266",
+    "esp-idf"
+   ]
+  },
+  "hw.mqtt": {
+   "texto": [
+    "mqtt",
+    "mosquitto"
+   ]
+  },
+  "hw.assembly": {
+   "ext": [
+    ".asm",
+    ".s"
+   ],
+   "texto": [
+    "assembly",
+    "assembler"
+   ]
+  },
+  "quantum.qiskit": {
+   "texto": [
+    "qiskit"
+   ]
+  },
+  "quantum.qubit": {
+   "texto": [
+    "qubits?"
+   ]
+  },
+  "cripto.hash": {
+   "texto": [
+    "sha-?256",
+    "sha-?1",
+    "\\bmd5\\b",
+    "hash(?:ing)?"
+   ]
+  },
+  "cripto.simetrica": {
+   "texto": [
+    "\\baes\\b",
+    "chacha20"
+   ]
+  },
+  "cripto.assim": {
+   "texto": [
+    "\\brsa\\b",
+    "chave p[uú]blica",
+    "public key"
+   ]
+  },
+  "cripto.pki": {
+   "texto": [
+    "certificado digital",
+    "\\bx\\.?509\\b",
+    "let'?s ?encrypt",
+    "certbot",
+    "\\.pfx",
+    "\\.pem"
+   ],
+   "cmd": [
+    "openssl",
+    "certbot"
+   ]
+  },
+  "cripto.senhas": {
+   "texto": [
+    "bcrypt",
+    "argon2",
+    "scrypt",
+    "pbkdf2"
+   ]
+  },
+  "cripto.pqc": {
+   "texto": [
+    "p[oó]s-?qu[aâ]ntic",
+    "post-?quantum"
+   ]
+  },
+  "cripto.kyber": {
+   "texto": [
+    "kyber",
+    "ml-kem"
+   ]
+  },
+  "cripto.dilithium": {
+   "texto": [
+    "dilithium",
+    "ml-dsa"
+   ]
+  },
+  "cripto.blockchain": {
+   "texto": [
+    "blockchain",
+    "ethereum",
+    "solidity"
+   ]
+  },
+  "cyber.lgpd": {
+   "texto": [
+    "lgpd",
+    "gdpr"
+   ]
+  },
+  "cyber.segredos": {
+   "texto": [
+    "\\.env\\b",
+    "vault",
+    "secrets? manager",
+    "gest[aã]o de segredos"
+   ]
+  },
+  "cyber.owasp": {
+   "texto": [
+    "owasp"
+   ]
+  },
+  "cyber.xss": {
+   "texto": [
+    "\\bxss\\b",
+    "cross-site scripting"
+   ]
+  },
+  "cyber.sqli": {
+   "texto": [
+    "sql injection",
+    "inje[cç][aã]o de sql"
+   ]
+  },
+  "cyber.fw": {
+   "texto": [
+    "firewall",
+    "iptables",
+    "nftables",
+    "ufw"
+   ],
+   "cmd": [
+    "iptables",
+    "ufw",
+    "nft"
+   ]
+  },
+  "cyber.pentest": {
+   "texto": [
+    "pentest",
+    "nmap",
+    "burp",
+    "metasploit"
+   ],
+   "cmd": [
+    "nmap"
+   ]
+  },
+  "cyber.hardening": {
+   "texto": [
+    "hardening",
+    "fail2ban"
+   ]
+  },
+  "cyber.siem": {
+   "texto": [
+    "\\bsiem\\b",
+    "wazuh",
+    "splunk"
+   ]
+  },
+  "cyber.iam": {
+   "texto": [
+    "\\biam\\b",
+    "keycloak",
+    "active directory",
+    "\\bldap\\b"
+   ]
+  },
+  "cyber.zerotrust": {
+   "texto": [
+    "zero ?trust"
+   ]
+  },
+  "redes.ip": {
+   "texto": [
+    "sub-?rede",
+    "subnet",
+    "/2[4-9]\\b",
+    "gateway",
+    "mascara de rede",
+    "cidr"
+   ],
+   "cmd": [
+    "ipconfig",
+    "ip",
+    "ifconfig"
+   ]
+  },
+  "redes.tcp": {
+   "texto": [
+    "\\btcp\\b",
+    "\\budp\\b"
+   ],
+   "cmd": [
+    "netstat",
+    "ss"
+   ]
+  },
+  "redes.portas": {
+   "texto": [
+    "porta \\d{2,5}",
+    "port \\d{2,5}",
+    "listening",
+    "escutando"
+   ]
+  },
+  "redes.dns": {
+   "texto": [
+    "\\bdns\\b",
+    "nslookup",
+    "registro a\\b",
+    "cname"
+   ],
+   "cmd": [
+    "nslookup",
+    "dig"
+   ]
+  },
+  "redes.dhcp": {
+   "texto": [
+    "dhcp"
+   ]
+  },
+  "redes.switching": {
+   "texto": [
+    "vlans?\\b",
+    "switch gerenci[aá]vel",
+    "trunk",
+    "802\\.1q"
+   ]
+  },
+  "redes.rot": {
+   "texto": [
+    "rota padr[aã]o",
+    "default route",
+    "/ip route",
+    "roteamento",
+    "traceroute"
+   ],
+   "cmd": [
+    "tracert",
+    "traceroute",
+    "route"
+   ]
+  },
+  "redes.nat": {
+   "texto": [
+    "\\bnat\\b",
+    "masquerade",
+    "port forward"
+   ]
+  },
+  "redes.vpn": {
+   "texto": [
+    "vpn",
+    "openvpn",
+    "wireguard",
+    "ipsec",
+    "tailscale"
+   ]
+  },
+  "redes.tls": {
+   "texto": [
+    "\\btls\\b",
+    "\\bssl\\b",
+    "https"
+   ]
+  },
+  "redes.wifi": {
+   "texto": [
+    "wi-?fi",
+    "unifi",
+    "access point",
+    "\\bssid\\b"
+   ]
+  },
+  "redes.ipv6": {
+   "texto": [
+    "ipv6"
+   ]
+  },
+  "redes.cdn": {
+   "texto": [
+    "\\bcdn\\b",
+    "cloudflare"
+   ]
+  },
+  "redes.lb": {
+   "texto": [
+    "load balancer",
+    "balanceador",
+    "haproxy",
+    "nginx upstream"
+   ]
+  },
+  "devops.containers": {
+   "texto": [
+    "docker",
+    "dockerfile",
+    "podman",
+    "container"
+   ],
+   "cmd": [
+    "docker",
+    "docker-compose",
+    "podman"
+   ],
+   "arquivo": [
+    "(^|/)Dockerfile[^/]*$",
+    "(^|/)(docker-)?compose[^/]*\\.ya?ml$",
+    "(^|/)\\.dockerignore$"
+   ]
+  },
+  "devops.k8s": {
+   "texto": [
+    "kubernetes",
+    "\\bk8s\\b",
+    "kubectl"
+   ],
+   "cmd": [
+    "kubectl",
+    "minikube",
+    "k3s"
+   ],
+   "arquivo": [
+    "(^|/)(k8s|kubernetes|manifests?)/[^/]+\\.ya?ml$",
+    "(^|/)kustomization\\.ya?ml$"
+   ]
+  },
+  "devops.helm": {
+   "texto": [
+    "helm chart"
+   ],
+   "cmd": [
+    "helm"
+   ],
+   "arquivo": [
+    "(^|/)Chart\\.yaml$"
+   ]
+  },
+  "devops.cicd": {
+   "texto": [
+    "github actions",
+    "gitlab ci",
+    "pipeline de ci",
+    "ci/cd",
+    "jenkins",
+    "azure devops"
+   ],
+   "arquivo": [
+    "(^|/)\\.github/workflows/",
+    "(^|/)\\.gitlab-ci\\.yml$",
+    "(^|/)Jenkinsfile$",
+    "(^|/)azure-pipelines[^/]*\\.ya?ml$",
+    "(^|/)bitbucket-pipelines\\.yml$",
+    "(^|/)\\.circleci/"
+   ]
+  },
+  "devops.iac": {
+   "ext": [
+    ".tf"
+   ],
+   "texto": [
+    "terraform",
+    "pulumi"
+   ],
+   "cmd": [
+    "terraform"
+   ]
+  },
+  "devops.ansible": {
+   "texto": [
+    "ansible",
+    "playbook"
+   ],
+   "cmd": [
+    "ansible",
+    "ansible-playbook"
+   ],
+   "arquivo": [
+    "(^|/)(playbooks?|roles)/[^/]+",
+    "(^|/)ansible\\.cfg$"
+   ]
+  },
+  "devops.aws": {
+   "texto": [
+    "\\baws\\b",
+    "\\bs3\\b",
+    "\\bec2\\b",
+    "lambda"
+   ],
+   "cmd": [
+    "aws"
+   ]
+  },
+  "devops.azure": {
+   "texto": [
+    "azure"
+   ],
+   "cmd": [
+    "az"
+   ]
+  },
+  "devops.gcp": {
+   "texto": [
+    "google cloud",
+    "\\bgcp\\b"
+   ],
+   "cmd": [
+    "gcloud"
+   ]
+  },
+  "devops.serverless": {
+   "texto": [
+    "serverless",
+    "cloud functions?"
+   ],
+   "arquivo": [
+    "(^|/)serverless\\.ya?ml$"
+   ]
+  },
+  "devops.obs": {
+   "texto": [
+    "observabilidade",
+    "observability",
+    "opentelemetry"
+   ]
+  },
+  "devops.prometheus": {
+   "texto": [
+    "prometheus",
+    "grafana"
+   ]
+  },
+  "linux.terminal": {
+   "texto": [
+    "terminal",
+    "bash",
+    "shell"
+   ],
+   "cmd": [
+    "ls",
+    "cat",
+    "grep",
+    "sed",
+    "head",
+    "tail"
+   ]
+  },
+  "linux.windows": {
+   "ext": [
+    ".ps1",
+    ".bat",
+    ".cmd"
+   ],
+   "texto": [
+    "powershell"
+   ],
+   "cmd": [
+    "powershell",
+    "pwsh",
+    "get-childitem",
+    "select-object",
+    "net"
+   ]
+  },
+  "linux.pacotes": {
+   "texto": [
+    "apt(?:-get)? install",
+    "yum install",
+    "dnf install",
+    "pacman -s",
+    "winget",
+    "choco install"
+   ],
+   "cmd": [
+    "apt",
+    "apt-get",
+    "yum",
+    "dnf",
+    "winget",
+    "choco"
+   ]
+  },
+  "linux.ssh": {
+   "texto": [
+    "\\bssh\\b",
+    "ssh-keygen",
+    "authorized_keys",
+    "\\bscp\\b"
+   ],
+   "cmd": [
+    "ssh",
+    "scp",
+    "ssh-keygen"
+   ]
+  },
+  "linux.permissoes": {
+   "texto": [
+    "chmod",
+    "chown",
+    "permission denied",
+    "permiss[aã]o negada"
+   ],
+   "cmd": [
+    "chmod",
+    "chown",
+    "icacls"
+   ]
+  },
+  "linux.processos": {
+   "texto": [
+    "\\bkill\\b",
+    "\\bpid\\b",
+    "processo travado"
+   ],
+   "cmd": [
+    "ps",
+    "kill",
+    "top",
+    "htop",
+    "taskkill",
+    "tasklist"
+   ]
+  },
+  "linux.systemd": {
+   "texto": [
+    "systemctl",
+    "systemd",
+    "journalctl"
+   ],
+   "cmd": [
+    "systemctl",
+    "journalctl"
+   ],
+   "arquivo": [
+    "\\.service$",
+    "\\.timer$"
+   ]
+  },
+  "linux.script": {
+   "ext": [
+    ".sh"
+   ],
+   "texto": [
+    "#!/bin/bash",
+    "shell script"
+   ]
+  },
+  "linux.cron": {
+   "texto": [
+    "crontab",
+    "\\bcron\\b",
+    "agendador de tarefas",
+    "task scheduler"
+   ],
+   "cmd": [
+    "crontab",
+    "schtasks"
+   ],
+   "arquivo": [
+    "(^|/)crontab$"
+   ]
+  },
+  "linux.logs": {
+   "texto": [
+    "/var/log",
+    "tail -f",
+    "arquivo de log",
+    "log de erro"
+   ]
+  },
+  "linux.editores": {
+   "texto": [
+    "\\bvim\\b",
+    "\\bnano\\b"
+   ],
+   "cmd": [
+    "vim",
+    "nano",
+    "vi"
+   ]
+  },
+  "linux.variaveis": {
+   "texto": [
+    "vari[aá]veis? de ambiente",
+    "environment variables?",
+    "\\$path",
+    "export [A-Z_]+="
+   ]
+  },
+  "back.http": {
+   "texto": [
+    "\\bhttp\\b",
+    "status 500",
+    "erro 500",
+    "\\b404\\b",
+    "\\bget\\b /",
+    "\\bpost\\b /"
+   ],
+   "cmd": [
+    "curl",
+    "wget",
+    "invoke-webrequest"
+   ]
+  },
+  "back.rest": {
+   "texto": [
+    "api rest",
+    "rest api",
+    "endpoint",
+    "rota da api"
+   ]
+  },
+  "back.graphql": {
+   "ext": [
+    ".graphql",
+    ".gql"
+   ],
+   "texto": [
+    "graphql"
+   ]
+  },
+  "back.grpc": {
+   "ext": [
+    ".proto"
+   ],
+   "texto": [
+    "grpc"
+   ]
+  },
+  "back.python": {
+   "ext": [
+    ".py"
+   ],
+   "texto": [
+    "python",
+    "pip install",
+    "venv"
+   ],
+   "cmd": [
+    "python",
+    "python3",
+    "pip",
+    "py",
+    "uv"
+   ]
+  },
+  "back.node": {
+   "texto": [
+    "node\\.?js",
+    "npm install",
+    "package\\.json",
+    "express"
+   ],
+   "cmd": [
+    "node",
+    "npm",
+    "npx",
+    "pnpm",
+    "yarn"
+   ]
+  },
+  "back.csharp": {
+   "ext": [
+    ".cs",
+    ".csproj",
+    ".sln"
+   ],
+   "texto": [
+    "c#",
+    "\\.net\\b",
+    "asp\\.net"
+   ],
+   "cmd": [
+    "dotnet"
+   ]
+  },
+  "back.java": {
+   "ext": [
+    ".java"
+   ],
+   "texto": [
+    "spring boot",
+    "maven"
+   ],
+   "cmd": [
+    "java",
+    "mvn"
+   ]
+  },
+  "back.go": {
+   "ext": [
+    ".go"
+   ],
+   "texto": [
+    "golang"
+   ],
+   "cmd": [
+    "go"
+   ]
+  },
+  "back.rust": {
+   "ext": [
+    ".rs"
+   ],
+   "texto": [
+    "rust",
+    "cargo"
+   ],
+   "cmd": [
+    "cargo",
+    "rustc"
+   ]
+  },
+  "back.auth": {
+   "texto": [
+    "autentica[cç][aã]o",
+    "authentication",
+    "\\bjwt\\b",
+    "login",
+    "token de acesso"
+   ]
+  },
+  "back.oauth": {
+   "texto": [
+    "oauth",
+    "openid",
+    "\\boidc\\b"
+   ]
+  },
+  "back.testes": {
+   "texto": [
+    "pytest",
+    "jest",
+    "vitest",
+    "unittest",
+    "teste unit[aá]rio",
+    "assert"
+   ],
+   "cmd": [
+    "pytest",
+    "jest",
+    "vitest"
+   ],
+   "arquivo": [
+    "(^|/)(tests?|__tests__|specs?)/",
+    "\\.(test|spec)\\.[cm]?[jt]sx?$",
+    "(^|/)test_[^/]+\\.py$",
+    "Tests?\\.cs$"
+   ]
+  },
+  "back.filas": {
+   "texto": [
+    "rabbitmq",
+    "fila de mensagens",
+    "message queue",
+    "\\bsqs\\b",
+    "bullmq"
+   ]
+  },
+  "back.cache": {
+   "texto": [
+    "\\bcache\\b",
+    "memcached"
+   ]
+  },
+  "back.orm": {
+   "texto": [
+    "prisma",
+    "typeorm",
+    "sequelize",
+    "sqlalchemy",
+    "entity framework",
+    "hibernate",
+    "drizzle"
+   ]
+  },
+  "back.websockets": {
+   "texto": [
+    "websockets?",
+    "socket\\.io"
+   ]
+  },
+  "arq.solid": {
+   "texto": [
+    "\\bsolid\\b"
+   ]
+  },
+  "arq.patterns": {
+   "texto": [
+    "design patterns?",
+    "padr[oõ]es de projeto",
+    "singleton",
+    "factory",
+    "observer"
+   ]
+  },
+  "arq.clean": {
+   "texto": [
+    "clean architecture",
+    "arquitetura limpa",
+    "hexagonal"
+   ]
+  },
+  "arq.ddd": {
+   "texto": [
+    "\\bddd\\b",
+    "domain-driven",
+    "bounded context"
+   ]
+  },
+  "arq.micro": {
+   "texto": [
+    "microsservi[cç]os?",
+    "microservices?"
+   ]
+  },
+  "arq.eventos": {
+   "texto": [
+    "event-driven",
+    "orientad[ao] a eventos",
+    "event sourcing"
+   ]
+  },
+  "arq.cqrs": {
+   "texto": [
+    "cqrs"
+   ]
+  },
+  "arq.tdd": {
+   "texto": [
+    "\\btdd\\b",
+    "test-driven"
+   ]
+  },
+  "arq.refatoracao": {
+   "texto": [
+    "refator",
+    "refactor"
+   ]
+  },
+  "dados.sql": {
+   "ext": [
+    ".sql"
+   ],
+   "texto": [
+    "select .{1,80} from",
+    "insert into",
+    "update .{1,40} set",
+    "join\\b",
+    "group by",
+    "stored procedure"
+   ]
+  },
+  "dados.model": {
+   "texto": [
+    "modelagem",
+    "chave estrangeira",
+    "foreign key",
+    "normaliza[cç][aã]o",
+    "diagrama er"
+   ]
+  },
+  "dados.idx": {
+   "texto": [
+    "[ií]ndices?",
+    "create index",
+    "explain analyze",
+    "plano de execu[cç][aã]o"
+   ]
+  },
+  "dados.tx": {
+   "texto": [
+    "transa[cç][aã]o",
+    "transaction",
+    "commit;",
+    "rollback"
+   ]
+  },
+  "dados.postgres": {
+   "texto": [
+    "postgre(?:s|ss?ql)?",
+    "psql",
+    "pg_dump",
+    "pg_restore",
+    "pg_hba"
+   ],
+   "cmd": [
+    "psql",
+    "pg_dump",
+    "pg_restore"
+   ]
+  },
+  "dados.sqlserver": {
+   "texto": [
+    "sql server",
+    "mssql",
+    "t-sql"
+   ],
+   "cmd": [
+    "sqlcmd"
+   ]
+  },
+  "dados.sqlite": {
+   "ext": [
+    ".db",
+    ".sqlite",
+    ".sqlite3"
+   ],
+   "texto": [
+    "sqlite"
+   ],
+   "cmd": [
+    "sqlite3"
+   ]
+  },
+  "dados.mongo": {
+   "texto": [
+    "mongo(?:db)?"
+   ],
+   "cmd": [
+    "mongosh",
+    "mongo"
+   ]
+  },
+  "dados.redis": {
+   "texto": [
+    "redis"
+   ],
+   "cmd": [
+    "redis-cli"
+   ]
+  },
+  "dados.etl": {
+   "texto": [
+    "\\betl\\b",
+    "pipeline de dados",
+    "importa[cç][aã]o de (?:xml|csv|planilha)"
+   ]
+  },
+  "dados.dw": {
+   "texto": [
+    "data warehouse",
+    "bigquery",
+    "snowflake"
+   ]
+  },
+  "dados.bigdata": {
+   "texto": [
+    "spark",
+    "hadoop",
+    "databricks"
+   ]
+  },
+  "dados.streaming": {
+   "texto": [
+    "kafka"
+   ]
+  },
+  "dados.vetorial": {
+   "texto": [
+    "pgvector",
+    "pinecone",
+    "qdrant",
+    "weaviate",
+    "chroma ?db",
+    "banco vetorial"
+   ]
+  },
+  "ml.pandas": {
+   "texto": [
+    "pandas",
+    "numpy",
+    "dataframe",
+    "jupyter"
+   ],
+   "ext": [
+    ".ipynb"
+   ]
+  },
+  "ml.viz": {
+   "texto": [
+    "matplotlib",
+    "seaborn",
+    "plotly",
+    "power bi"
+   ]
+  },
+  "ml.ml": {
+   "texto": [
+    "scikit-learn",
+    "sklearn",
+    "machine learning",
+    "aprendizado de m[aá]quina"
+   ]
+  },
+  "ml.dl": {
+   "texto": [
+    "pytorch",
+    "tensorflow",
+    "keras",
+    "deep learning",
+    "rede neural"
+   ]
+  },
+  "ml.cnn": {
+   "texto": [
+    "opencv",
+    "vis[aã]o computacional",
+    "computer vision",
+    "yolo"
+   ]
+  },
+  "ml.nlp": {
+   "texto": [
+    "\\bnlp\\b",
+    "spacy",
+    "nltk"
+   ]
+  },
+  "ml.transformers": {
+   "texto": [
+    "hugging ?face",
+    "transformers"
+   ]
+  },
+  "ml.embeddings": {
+   "texto": [
+    "embeddings?"
+   ]
+  },
+  "ml.gpu": {
+   "texto": [
+    "cuda",
+    "nvidia-smi",
+    "\\bgpu\\b"
+   ]
+  },
+  "ia.agentes": {
+   "texto": [
+    "subagent",
+    "agente de ia",
+    "ai agent",
+    "worktree",
+    "sess[aã]o paralela"
+   ]
+  },
+  "ia.mcp": {
+   "texto": [
+    "\\bmcp\\b",
+    "model context protocol"
+   ]
+  },
+  "ia.rag": {
+   "texto": [
+    "\\brag\\b",
+    "retrieval-augmented"
+   ]
+  },
+  "ia.contexto": {
+   "texto": [
+    "janela de contexto",
+    "context window",
+    "ran out of context",
+    "estourou o contexto",
+    "/compact"
+   ]
+  },
+  "ia.multimodal": {
+   "texto": [
+    "\\.png\\b",
+    "\\.jpg\\b",
+    "screenshot",
+    "print da tela",
+    "foto anexo"
+   ]
+  },
+  "ia.finetune": {
+   "texto": [
+    "fine-?tun"
+   ]
+  },
+  "ia.evals": {
+   "texto": [
+    "\\bevals?\\b"
+   ]
+  }
+ },
+ "fora": {
+  "Delphi": {
+   "ext": [
+    ".pas",
+    ".dpr",
+    ".dfm",
+    ".dproj",
+    ".fmx"
+   ],
+   "texto": [
+    "delphi",
+    "\\bvcl\\b",
+    "\\bfmx\\b",
+    "firemonkey"
+   ]
+  },
+  "Firebird": {
+   "ext": [
+    ".fdb",
+    ".fbk"
+   ],
+   "texto": [
+    "firebird",
+    "isql",
+    "gbak"
+   ]
+  },
+  "Horse (REST em Delphi)": {
+   "texto": [
+    "\\bhorse\\b"
+   ]
+  },
+  "ACBr": {
+   "texto": [
+    "\\bacbr"
+   ]
+  },
+  "FortesReport": {
+   "texto": [
+    "fortes ?report"
+   ]
+  },
+  "Inno Setup": {
+   "ext": [
+    ".iss"
+   ],
+   "texto": [
+    "inno setup"
+   ]
+  },
+  "NF-e, MDF-e, CT-e e DANFE": {
+   "texto": [
+    "nf-?e\\b",
+    "nfc-?e",
+    "mdf-?e",
+    "ct-?e\\b",
+    "danfe",
+    "sefaz"
+   ]
+  },
+  "Reforma tributária (IBS, CBS)": {
+   "texto": [
+    "\\bibs\\b",
+    "\\bcbs\\b",
+    "split ?payment",
+    "reforma tribut[aá]ria"
+   ]
+  },
+  "SPED": {
+   "texto": [
+    "\\bsped\\b"
+   ]
+  },
+  "MikroTik RouterOS": {
+   "ext": [
+    ".rsc"
+   ],
+   "texto": [
+    "mikrotik",
+    "routeros",
+    "winbox"
+   ]
+  },
+  "Ubiquiti UniFi": {
+   "texto": [
+    "ubiquiti",
+    "unifi"
+   ]
+  },
+  "Proxmox": {
+   "texto": [
+    "proxmox"
+   ]
+  },
+  "Cloudflare Tunnel": {
+   "texto": [
+    "cloudflared",
+    "cloudflare tunnel"
+   ]
+  },
+  "Firebase": {
+   "texto": [
+    "firebase",
+    "firestore"
+   ]
+  },
+  "Laravel / PHP": {
+   "ext": [
+    ".php"
+   ],
+   "texto": [
+    "laravel"
+   ]
+  },
+  "SAP / TOTVS / Protheus": {
+   "texto": [
+    "\\bsap\\b",
+    "totvs",
+    "protheus",
+    "winthor"
+   ]
+  },
+  "COBOL / Mainframe": {
+   "ext": [
+    ".cbl",
+    ".cob"
+   ],
+   "texto": [
+    "cobol",
+    "mainframe"
+   ]
+  },
+  "CLP / Automação industrial": {
+   "texto": [
+    "\\bclp\\b",
+    "\\bplc\\b",
+    "scada",
+    "ladder"
+   ]
+  }
+ }
+}

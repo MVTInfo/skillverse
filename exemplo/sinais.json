@@ -1,0 +1,608 @@
+{
+ "gerado_em": "exemplo",
+ "sessoes": 64,
+ "projetos": 7,
+ "comportamento": {
+  "mensagens": 1480,
+  "questionou": 132,
+  "corrigiu": 41,
+  "refinou": 58,
+  "pediu_passo_a_passo": 37
+ },
+ "nos": {
+  "front.js": {
+   "total": 190,
+   "projetos": 2,
+   "fontes": {
+    "comando": 19,
+    "arquivo": 50,
+    "texto": 121
+   }
+  },
+  "front.ts": {
+   "total": 62,
+   "projetos": 6,
+   "fontes": {
+    "comando": 6,
+    "arquivo": 11,
+    "texto": 45
+   }
+  },
+  "front.react": {
+   "total": 54,
+   "projetos": 2,
+   "fontes": {
+    "comando": 16,
+    "arquivo": 6,
+    "texto": 32
+   }
+  },
+  "front.html": {
+   "total": 69,
+   "projetos": 2,
+   "fontes": {
+    "comando": 27,
+    "arquivo": 13,
+    "texto": 29
+   }
+  },
+  "front.css": {
+   "total": 148,
+   "projetos": 2,
+   "fontes": {
+    "comando": 11,
+    "arquivo": 54,
+    "texto": 83
+   }
+  },
+  "front.comp": {
+   "total": 314,
+   "projetos": 6,
+   "fontes": {
+    "comando": 31,
+    "arquivo": 57,
+    "texto": 226
+   }
+  },
+  "front.fetch": {
+   "total": 56,
+   "projetos": 5,
+   "fontes": {
+    "comando": 18,
+    "arquivo": 18,
+    "texto": 20
+   }
+  },
+  "back.node": {
+   "total": 50,
+   "projetos": 6,
+   "fontes": {
+    "comando": 7,
+    "arquivo": 1,
+    "texto": 42
+   }
+  },
+  "back.rest": {
+   "total": 93,
+   "projetos": 3,
+   "fontes": {
+    "comando": 18,
+    "arquivo": 26,
+    "texto": 49
+   }
+  },
+  "back.http": {
+   "total": 301,
+   "projetos": 6,
+   "fontes": {
+    "comando": 30,
+    "arquivo": 78,
+    "texto": 193
+   }
+  },
+  "dados.sql": {
+   "total": 374,
+   "projetos": 6,
+   "fontes": {
+    "comando": 46,
+    "arquivo": 26,
+    "texto": 302
+   }
+  },
+  "fund.git": {
+   "total": 317,
+   "projetos": 2,
+   "fontes": {
+    "comando": 48,
+    "arquivo": 95,
+    "texto": 174
+   }
+  },
+  "fund.debug": {
+   "total": 305,
+   "projetos": 2,
+   "fontes": {
+    "comando": 16,
+    "arquivo": 144,
+    "texto": 145
+   }
+  },
+  "ia.aval": {
+   "total": 341,
+   "projetos": 6,
+   "fontes": {
+    "comando": 52,
+    "arquivo": 127,
+    "texto": 162
+   }
+  },
+  "front.estado": {
+   "total": 60,
+   "projetos": 5,
+   "fontes": {
+    "comando": 24,
+    "arquivo": 10,
+    "texto": 26
+   }
+  },
+  "front.ssr": {
+   "total": 80,
+   "projetos": 4,
+   "fontes": {
+    "comando": 29,
+    "arquivo": 11,
+    "texto": 40
+   }
+  },
+  "front.build": {
+   "total": 37,
+   "projetos": 2,
+   "fontes": {
+    "comando": 5,
+    "arquivo": 7,
+    "texto": 25
+   }
+  },
+  "front.resp": {
+   "total": 79,
+   "projetos": 5,
+   "fontes": {
+    "comando": 19,
+    "arquivo": 16,
+    "texto": 44
+   }
+  },
+  "front.dom": {
+   "total": 49,
+   "projetos": 4,
+   "fontes": {
+    "comando": 23,
+    "arquivo": 7,
+    "texto": 19
+   }
+  },
+  "back.auth": {
+   "total": 83,
+   "projetos": 6,
+   "fontes": {
+    "comando": 4,
+    "arquivo": 7,
+    "texto": 72
+   }
+  },
+  "back.testes": {
+   "total": 59,
+   "projetos": 4,
+   "fontes": {
+    "comando": 5,
+    "arquivo": 24,
+    "texto": 30
+   }
+  },
+  "back.orm": {
+   "total": 25,
+   "projetos": 2,
+   "fontes": {
+    "comando": 7,
+    "arquivo": 6,
+    "texto": 12
+   }
+  },
+  "back.oauth": {
+   "total": 15,
+   "projetos": 4,
+   "fontes": {
+    "comando": 5,
+    "arquivo": 2,
+    "texto": 8
+   }
+  },
+  "back.cache": {
+   "total": 82,
+   "projetos": 5,
+   "fontes": {
+    "comando": 31,
+    "arquivo": 18,
+    "texto": 33
+   }
+  },
+  "back.websockets": {
+   "total": 14,
+   "projetos": 5,
+   "fontes": {
+    "comando": 1,
+    "arquivo": 2,
+    "texto": 11
+   }
+  },
+  "dados.postgres": {
+   "total": 14,
+   "projetos": 6,
+   "fontes": {
+    "comando": 0,
+    "arquivo": 4,
+    "texto": 10
+   }
+  },
+  "dados.model": {
+   "total": 63,
+   "projetos": 5,
+   "fontes": {
+    "comando": 18,
+    "arquivo": 22,
+    "texto": 23
+   }
+  },
+  "dados.idx": {
+   "total": 50,
+   "projetos": 4,
+   "fontes": {
+    "comando": 0,
+    "arquivo": 14,
+    "texto": 36
+   }
+  },
+  "dados.redis": {
+   "total": 27,
+   "projetos": 5,
+   "fontes": {
+    "comando": 9,
+    "arquivo": 1,
+    "texto": 17
+   }
+  },
+  "devops.containers": {
+   "total": 13,
+   "projetos": 4,
+   "fontes": {
+    "comando": 1,
+    "arquivo": 6,
+    "texto": 6
+   }
+  },
+  "devops.cicd": {
+   "total": 22,
+   "projetos": 5,
+   "fontes": {
+    "comando": 11,
+    "arquivo": 1,
+    "texto": 10
+   }
+  },
+  "devops.cloud": {
+   "total": 56,
+   "projetos": 2,
+   "fontes": {
+    "comando": 27,
+    "arquivo": 7,
+    "texto": 22
+   }
+  },
+  "devops.aws": {
+   "total": 27,
+   "projetos": 6,
+   "fontes": {
+    "comando": 7,
+    "arquivo": 6,
+    "texto": 14
+   }
+  },
+  "linux.terminal": {
+   "total": 41,
+   "projetos": 6,
+   "fontes": {
+    "comando": 4,
+    "arquivo": 13,
+    "texto": 24
+   }
+  },
+  "linux.ssh": {
+   "total": 41,
+   "projetos": 5,
+   "fontes": {
+    "comando": 13,
+    "arquivo": 5,
+    "texto": 23
+   }
+  },
+  "linux.variaveis": {
+   "total": 35,
+   "projetos": 3,
+   "fontes": {
+    "comando": 4,
+    "arquivo": 2,
+    "texto": 29
+   }
+  },
+  "linux.pacotes": {
+   "total": 25,
+   "projetos": 3,
+   "fontes": {
+    "comando": 3,
+    "arquivo": 10,
+    "texto": 12
+   }
+  },
+  "redes.dns": {
+   "total": 7,
+   "projetos": 3,
+   "fontes": {
+    "comando": 3,
+    "arquivo": 2,
+    "texto": 2
+   }
+  },
+  "redes.tls": {
+   "total": 39,
+   "projetos": 3,
+   "fontes": {
+    "comando": 9,
+    "arquivo": 0,
+    "texto": 30
+   }
+  },
+  "cyber.segredos": {
+   "total": 59,
+   "projetos": 6,
+   "fontes": {
+    "comando": 17,
+    "arquivo": 11,
+    "texto": 31
+   }
+  },
+  "ia.prompt": {
+   "total": 78,
+   "projetos": 6,
+   "fontes": {
+    "comando": 20,
+    "arquivo": 4,
+    "texto": 54
+   }
+  },
+  "ia.contexto": {
+   "total": 85,
+   "projetos": 2,
+   "fontes": {
+    "comando": 41,
+    "arquivo": 21,
+    "texto": 23
+   }
+  },
+  "ia.tools": {
+   "total": 64,
+   "projetos": 5,
+   "fontes": {
+    "comando": 25,
+    "arquivo": 12,
+    "texto": 27
+   }
+  },
+  "fund.funcoes": {
+   "total": 56,
+   "projetos": 5,
+   "fontes": {
+    "comando": 3,
+    "arquivo": 15,
+    "texto": 38
+   }
+  },
+  "fund.poo": {
+   "total": 13,
+   "projetos": 3,
+   "fontes": {
+    "comando": 1,
+    "arquivo": 0,
+    "texto": 12
+   }
+  },
+  "fund.regex": {
+   "total": 62,
+   "projetos": 4,
+   "fontes": {
+    "comando": 10,
+    "arquivo": 3,
+    "texto": 49
+   }
+  },
+  "fund.estruturas": {
+   "total": 82,
+   "projetos": 2,
+   "fontes": {
+    "comando": 3,
+    "arquivo": 6,
+    "texto": 73
+   }
+  },
+  "arq.refatoracao": {
+   "total": 78,
+   "projetos": 2,
+   "fontes": {
+    "comando": 9,
+    "arquivo": 34,
+    "texto": 35
+   }
+  },
+  "arq.patterns": {
+   "total": 52,
+   "projetos": 2,
+   "fontes": {
+    "comando": 19,
+    "arquivo": 0,
+    "texto": 33
+   }
+  },
+  "ux.figma": {
+   "total": 32,
+   "projetos": 4,
+   "fontes": {
+    "comando": 12,
+    "arquivo": 2,
+    "texto": 18
+   }
+  },
+  "devops.k8s": {
+   "total": 3,
+   "projetos": 1,
+   "fontes": {
+    "texto": 2
+   }
+  },
+  "devops.iac": {
+   "total": 3,
+   "projetos": 1,
+   "fontes": {
+    "texto": 2
+   }
+  },
+  "arq.micro": {
+   "total": 4,
+   "projetos": 1,
+   "fontes": {
+    "texto": 2
+   }
+  },
+  "arq.clean": {
+   "total": 1,
+   "projetos": 1,
+   "fontes": {
+    "texto": 2
+   }
+  },
+  "arq.solid": {
+   "total": 1,
+   "projetos": 1,
+   "fontes": {
+    "texto": 2
+   }
+  },
+  "cyber.owasp": {
+   "total": 4,
+   "projetos": 1,
+   "fontes": {
+    "texto": 2
+   }
+  },
+  "cyber.xss": {
+   "total": 4,
+   "projetos": 1,
+   "fontes": {
+    "texto": 2
+   }
+  },
+  "cyber.sqli": {
+   "total": 4,
+   "projetos": 1,
+   "fontes": {
+    "texto": 2
+   }
+  },
+  "dados.tx": {
+   "total": 4,
+   "projetos": 1,
+   "fontes": {
+    "texto": 2
+   }
+  },
+  "back.filas": {
+   "total": 3,
+   "projetos": 1,
+   "fontes": {
+    "texto": 2
+   }
+  },
+  "mobile.rn": {
+   "total": 1,
+   "projetos": 1,
+   "fontes": {
+    "texto": 2
+   }
+  },
+  "front.webperf": {
+   "total": 2,
+   "projetos": 1,
+   "fontes": {
+    "texto": 2
+   }
+  },
+  "front.a11y": {
+   "total": 1,
+   "projetos": 1,
+   "fontes": {
+    "texto": 2
+   }
+  },
+  "ia.rag": {
+   "total": 3,
+   "projetos": 1,
+   "fontes": {
+    "texto": 2
+   }
+  },
+  "ia.agentes": {
+   "total": 3,
+   "projetos": 1,
+   "fontes": {
+    "texto": 2
+   }
+  },
+  "dados.mongo": {
+   "total": 4,
+   "projetos": 1,
+   "fontes": {
+    "texto": 2
+   }
+  },
+  "back.graphql": {
+   "total": 2,
+   "projetos": 1,
+   "fontes": {
+    "texto": 2
+   }
+  },
+  "devops.obs": {
+   "total": 1,
+   "projetos": 1,
+   "fontes": {
+    "texto": 2
+   }
+  },
+  "linux.script": {
+   "total": 2,
+   "projetos": 1,
+   "fontes": {
+    "texto": 2
+   }
+  }
+ },
+ "fora_do_mapa": {
+  "Stripe (pagamentos)": {
+   "total": 38
+  },
+  "Supabase": {
+   "total": 22
+  },
+  "Shopify": {
+   "total": 9
+  }
+ }
+}

@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.zip
+.skillverse/
+.DS_Store
+Thumbs.db
+exemplo/mapa.html

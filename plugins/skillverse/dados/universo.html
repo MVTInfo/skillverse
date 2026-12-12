@@ -1,0 +1,747 @@
+<title>Meu SkillVerse</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus+SC&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a teia de habilidades desenhada sobre a superfície de uma esfera vista de perto; arrastar gira a esfera e dá a sensação de curvatura. Painel ao lado; no celular, empilha. */
+:root {
+  --night: #0e1320;
+  --deep: #151c2e;
+  --raise: #1c2439;
+  --fog: #283048;
+  --line: #3a4462;
+  --text: #e6e9f2;
+  --muted: #98a1b8;
+  --silver: #c3cbdc;
+  --gold: #e3b55b;
+  --lit: #6f93ff;
+  --display: "Marcellus SC", "Palatino Linotype", Georgia, serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", Consolas, "Courier New", monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--night); color: var(--text); font-family: var(--body); font-size: 15px; line-height: 1.55; }
+.wrap { max-width: 1320px; margin: 0 auto; padding-block: 24px 44px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 18px; }
+header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--display); font-weight: 400; font-size: clamp(30px, 5vw, 44px); line-height: 1.05; margin: 4px 0 6px; text-wrap: balance; }
+.sub { color: var(--muted); max-width: 64ch; margin: 0; }
+.stats { display: flex; flex-wrap: wrap; gap: 18px; }
+.stat { display: flex; flex-direction: column; gap: 2px; }
+.stat b { font-family: var(--display); font-weight: 400; font-size: 22px; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+.stat.gold b { color: var(--gold); } .stat.silver b { color: var(--silver); } .stat.lit b { color: var(--lit); }
+
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--deep); }
+.seg button { font: 500 13px var(--body); color: var(--muted); background: transparent; border: 0; border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--raise); color: var(--text); box-shadow: inset 0 0 0 1px var(--line); }
+.search { flex: 1 1 220px; max-width: 340px; }
+.search input { width: 100%; font: 14px var(--body); color: var(--text); background: var(--deep); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; }
+.search input::placeholder { color: var(--muted); }
+
+.grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 920px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+.map { position: relative; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; min-width: 0; background: var(--night); }
+.viewport { position: relative; height: min(76vh, 720px); min-height: 440px; }
+canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+canvas.dragging { cursor: grabbing; } canvas.pointer { cursor: pointer; }
+.zoom { position: absolute; right: 12px; top: 12px; display: flex; flex-direction: column; gap: 6px; }
+.zoom button { width: 36px; height: 36px; border-radius: 10px; background: var(--deep); color: var(--text); border: 1px solid var(--line); font: 500 18px var(--body); cursor: pointer; display: grid; place-items: center; }
+.zoom button:hover { background: var(--raise); }
+.minihint { position: absolute; left: 12px; top: 12px; font-size: 12px; color: var(--muted); background: rgba(14,19,32,.75); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; pointer-events: none; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding: 12px 14px; border-top: 1px solid var(--line); background: var(--deep); }
+.toolbar p { margin: 0; font-size: 13px; color: var(--muted); flex: 1 1 220px; }
+button.primary { font: 500 13px var(--body); color: var(--night); background: var(--gold); border: 0; border-radius: 999px; padding: 8px 14px; cursor: pointer; }
+button.ghost { font: 500 13px var(--body); color: var(--text); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; cursor: pointer; }
+button:focus-visible, input:focus-visible, canvas:focus-visible { outline: 2px solid var(--lit); outline-offset: 2px; }
+
+aside { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); background: var(--deep); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 14px; min-width: 0; max-height: calc(100vh - 24px); overflow: auto; }
+@media (max-width: 920px) { aside { position: static; max-height: none; } }
+aside h2 { font-family: var(--display); font-weight: 400; font-size: 26px; line-height: 1.15; margin: 4px 0 0; text-wrap: balance; }
+aside p { margin: 0; }
+.chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; letter-spacing: .03em; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+.chip.dominado { color: var(--gold); border-color: var(--gold); } .chip.ia { color: var(--silver); border-color: var(--silver); } .chip.treinando { color: var(--lit); border-color: var(--lit); }
+.chip.descoberta { color: var(--night); background: var(--gold); border-color: var(--gold); }
+.sw { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.sec h3 { margin: 0 0 6px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.sec ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.sec.cols ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 2px 10px; }
+.sec li button { all: unset; cursor: pointer; display: flex; align-items: center; gap: 8px; width: 100%; border-radius: 6px; padding: 3px 4px; box-sizing: border-box; font-size: 14px; }
+.sec li button:hover { background: var(--raise); }
+.sec li button:focus-visible { outline: 2px solid var(--lit); }
+.st { margin-left: auto; font-size: 12px; color: var(--muted); white-space: nowrap; }
+.callout { background: var(--raise); border-left: 3px solid var(--gold); border-radius: 0 10px 10px 0; padding: 12px 14px; }
+.note { font-size: 13px; color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: var(--muted); }
+.legend div { display: flex; align-items: center; gap: 8px; }
+.dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--fog); }
+.dot.dominado { background: var(--gold); box-shadow: 0 0 6px var(--gold); } .dot.ia { background: var(--silver); } .dot.treinando { background: var(--lit); } .dot.perto { background: transparent; border: 1.5px dashed var(--muted); }
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <div class="eyebrow">O universo das suas skills</div>
+      <h1>SkillVerse</h1>
+      <p class="sub">Toda a tecnologia numa só teia, sem centro. Cada ligação puxa como gravidade, e quanto mais o universo depende de uma habilidade, maior e mais pesada ela fica. Arraste para girar e sentir a curvatura, use a roda do mouse para aproximar, clique numa habilidade para ver com quem ela se liga.</p>
+    </div>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <div class="controls">
+    <div class="seg" role="group" aria-label="Modo de visualização">
+      <button type="button" id="mUni" aria-pressed="true">Universo completo</button>
+      <button type="button" id="mReal" aria-pressed="false">Seu mapa (real)</button>
+      <button type="button" id="mMeu" aria-pressed="false">Exemplo</button>
+    </div>
+    <div class="search"><input id="q" list="skills" placeholder="Buscar habilidade (ex.: Kyber, Docker, SQL)" aria-label="Buscar habilidade"><datalist id="skills"></datalist></div>
+  </div>
+
+  <div class="grid">
+    <div class="map">
+      <div class="viewport" id="vp">
+        <canvas id="cv" tabindex="0" aria-label="Esfera de habilidades. Arraste para girar; setas do teclado também giram."></canvas>
+        <div class="minihint">arraste para girar</div>
+        <div class="zoom">
+          <button type="button" id="zin" aria-label="Aproximar">+</button>
+          <button type="button" id="zout" aria-label="Afastar">&minus;</button>
+          <button type="button" id="zhome" aria-label="Voltar para você" style="font-size:14px">&#9678;</button>
+        </div>
+      </div>
+      <div class="toolbar">
+        <p id="tbText">17 áreas, todas ligadas entre si. As linhas tracejadas atravessam de uma área para outra.</p>
+        <button class="primary" id="simBtn" type="button" hidden>Simular: dominar Permissões</button>
+      </div>
+    </div>
+    <aside id="panel" aria-live="polite"></aside>
+  </div>
+
+  <div class="legend" id="legend"></div>
+</div>
+
+<!--SKILLVERSE_DATA-->
+<script>
+(function () {
+  // ================= DADOS: áreas, habilidades e ligações =================
+  // Cada habilidade: [id, nome, [dependências]]. Dependência de outra área usa "area.id".
+  const AREAS = [
+    { id: "fund", nome: "Fundamentos", hue: 45 },
+    { id: "ux", nome: "UX e Design", hue: 330 },
+    { id: "front", nome: "Front-end", hue: 200 },
+    { id: "mobile", nome: "Mobile", hue: 175 },
+    { id: "games", nome: "Games e Gráficos", hue: 290 },
+    { id: "hw", nome: "Hardware e Embarcados", hue: 20 },
+    { id: "quantum", nome: "Computação Quântica", hue: 265 },
+    { id: "cripto", nome: "Criptografia", hue: 310 },
+    { id: "cyber", nome: "Cibersegurança", hue: 0 },
+    { id: "redes", nome: "Redes", hue: 160 },
+    { id: "devops", nome: "DevOps e Nuvem", hue: 130 },
+    { id: "linux", nome: "Linux e SO", hue: 95 },
+    { id: "back", nome: "Back-end", hue: 225 },
+    { id: "arq", nome: "Arquitetura de Software", hue: 245 },
+    { id: "dados", nome: "Bancos de Dados", hue: 185 },
+    { id: "ml", nome: "Ciência de Dados e ML", hue: 280 },
+    { id: "ia", nome: "IA Aplicada", hue: 55 }
+  ];
+  const SK = {
+    fund: [
+      ["logica", "Lógica de programação", []], ["tipos", "Variáveis e tipos", ["logica"]], ["controle", "Condicionais e laços", ["logica"]],
+      ["funcoes", "Funções", ["controle"]], ["git", "Git", ["logica"]], ["matdisc", "Matemática discreta", ["logica"]],
+      ["estruturas", "Estruturas de dados", ["funcoes"]], ["algoritmos", "Algoritmos", ["estruturas"]], ["complex", "Complexidade (Big O)", ["algoritmos"]],
+      ["recursao", "Recursão", ["funcoes"]], ["poo", "Orientação a objetos", ["funcoes"]], ["funcional", "Programação funcional", ["funcoes"]],
+      ["algebra", "Álgebra linear", ["matdisc"]], ["prob", "Probabilidade e estatística", ["matdisc"]], ["debug", "Depuração", ["funcoes"]], ["regex", "Expressões regulares", ["tipos"]]
+    ],
+    ux: [
+      ["pesquisa", "Pesquisa com usuários", []], ["ui", "Design de interface", []], ["figma", "Figma", ["ui"]], ["tipografia", "Tipografia e cor", ["ui"]],
+      ["arqinfo", "Arquitetura de informação", ["pesquisa"]], ["usabilidade", "Testes de usabilidade", ["pesquisa"]], ["prototipo", "Prototipagem", ["figma"]],
+      ["designsys", "Design system", ["figma", "front.comp"]], ["microinter", "Microinterações", ["ui", "front.css"]], ["acessivel", "Design acessível", ["ui", "front.a11y"]]
+    ],
+    front: [
+      ["html", "HTML", ["fund.logica"]], ["css", "CSS", ["html"]], ["js", "JavaScript", ["html", "fund.funcoes"]], ["a11y", "Acessibilidade", ["html"]],
+      ["resp", "Responsivo", ["css"]], ["ts", "TypeScript", ["js"]], ["dom", "DOM e eventos", ["js"]], ["comp", "Componentes", ["js"]],
+      ["build", "Bundlers (Vite)", ["js"]], ["fetch", "Consumo de APIs", ["js", "back.http"]], ["react", "React", ["comp"]], ["vue", "Vue", ["comp"]],
+      ["estado", "Gerência de estado", ["react"]], ["ssr", "SSR e Next.js", ["react", "back.http"]], ["webperf", "Performance web", ["build"]],
+      ["pwa", "PWA", ["fetch"]], ["webgl", "WebGL", ["js", "games.render"]]
+    ],
+    mobile: [
+      ["android", "Android (Kotlin)", ["fund.poo"]], ["ios", "iOS (Swift)", ["fund.poo"]], ["flutter", "Flutter", ["fund.poo"]], ["rn", "React Native", ["front.react"]],
+      ["mobui", "Interfaces móveis", ["ux.ui"]], ["offline", "Dados offline", ["dados.sqlite"]], ["push", "Notificações push", ["back.rest"]],
+      ["sensores", "Sensores e GPS", ["android"]], ["lojas", "Publicação nas lojas", ["android"]]
+    ],
+    games: [
+      ["gameloop", "Game loop", ["fund.controle"]], ["render", "Renderização 3D", ["fund.algebra"]], ["fisica", "Física de jogos", ["fund.algebra"]],
+      ["shaders", "Shaders", ["render"]], ["unity", "Unity", ["gameloop", "back.csharp"]], ["unreal", "Unreal", ["render", "hw.cpp"]], ["godot", "Godot", ["gameloop"]],
+      ["iajogos", "IA de jogos", ["fund.algoritmos"]], ["multiplayer", "Multiplayer em rede", ["gameloop", "redes.tcp"]], ["xr", "Realidade virtual e aumentada", ["render"]], ["audio", "Áudio", ["gameloop"]]
+    ],
+    hw: [
+      ["fisica", "Física de semicondutores", []], ["logicadig", "Lógica digital", ["fund.logica"]], ["c", "Linguagem C", ["fund.funcoes"]], ["arq", "Arquitetura de computadores", ["logicadig"]],
+      ["cpp", "C++", ["c"]], ["assembly", "Assembly", ["arq"]], ["fpga", "FPGA", ["logicadig"]], ["micro", "Microcontroladores", ["c", "logicadig"]],
+      ["arduino", "Arduino", ["micro"]], ["esp32", "ESP32", ["micro"]], ["rtos", "RTOS", ["micro"]], ["iot", "IoT", ["esp32", "redes.wifi"]], ["mqtt", "MQTT", ["iot"]], ["robotica", "Robótica", ["micro", "ml.cnn"]]
+    ],
+    quantum: [
+      ["qubit", "Qubits", ["fund.algebra"]], ["superposicao", "Superposição", ["qubit"]], ["emaranhamento", "Emaranhamento", ["qubit"]], ["medicao", "Medição", ["superposicao"]],
+      ["portas", "Portas quânticas", ["superposicao"]], ["teleporte", "Teletransporte quântico", ["emaranhamento"]], ["circuitos", "Circuitos quânticos", ["portas", "medicao"]],
+      ["qiskit", "Qiskit", ["circuitos", "back.python"]], ["algoritmos", "Algoritmos quânticos", ["circuitos"]], ["correcao", "Correção de erros quânticos", ["circuitos"]],
+      ["qft", "Transformada de Fourier quântica", ["algoritmos"]], ["grover", "Algoritmo de Grover", ["algoritmos"]], ["simulacao", "Simulação quântica", ["algoritmos"]],
+      ["shor", "Algoritmo de Shor", ["qft"]], ["hardwareq", "Hardware quântico", ["correcao", "hw.fisica"]], ["nisq", "Era NISQ", ["hardwareq"]]
+    ],
+    cripto: [
+      ["hash", "Hash", ["fund.matdisc"]], ["simetrica", "Criptografia simétrica (AES)", ["fund.matdisc"]], ["assim", "Chave pública (RSA)", ["fund.matdisc"]],
+      ["ecc", "Curvas elípticas", ["assim"]], ["troca", "Troca de chaves (Diffie-Hellman)", ["assim"]], ["assinatura", "Assinatura digital", ["assim", "hash"]],
+      ["senhas", "Armazenar senhas (Argon2)", ["hash"]], ["pki", "Certificados e PKI", ["assinatura"]], ["zk", "Provas de conhecimento zero", ["assinatura"]],
+      ["blockchain", "Blockchain", ["hash", "assinatura"]], ["contratos", "Contratos inteligentes", ["blockchain"]],
+      ["pqc", "Criptografia pós-quântica", ["assim", "quantum.shor"]], ["reticulados", "Criptografia de reticulados", ["pqc", "fund.algebra"]],
+      ["kyber", "ML-KEM (Kyber)", ["reticulados"]], ["dilithium", "ML-DSA (Dilithium)", ["reticulados", "assinatura"]], ["falcon", "FN-DSA (Falcon)", ["reticulados", "assinatura"]],
+      ["sphincs", "SLH-DSA (SPHINCS+)", ["pqc", "hash"]], ["hqc", "HQC", ["pqc"]], ["hibrido", "TLS híbrido pós-quântico", ["kyber", "redes.tls"]]
+    ],
+    cyber: [
+      ["engsocial", "Engenharia social", []], ["lgpd", "LGPD e privacidade", []], ["segredos", "Gestão de segredos", ["linux.permissoes"]], ["hardening", "Hardening", ["linux.permissoes"]],
+      ["owasp", "OWASP Top 10", ["back.auth"]], ["fw", "Firewall", ["redes.portas"]], ["siem", "SIEM", ["linux.logs"]], ["iam", "IAM", ["back.oauth"]],
+      ["xss", "XSS", ["owasp", "front.dom"]], ["sqli", "Injeção de SQL", ["owasp", "dados.sql"]], ["ids", "IDS e IPS", ["fw"]], ["pentest", "Pentest", ["owasp", "fw"]],
+      ["blueteam", "Blue team", ["siem"]], ["forense", "Forense digital", ["siem"]], ["redteam", "Red team", ["pentest"]], ["malware", "Análise de malware", ["hw.assembly"]], ["zerotrust", "Zero trust", ["iam", "redes.vpn"]]
+    ],
+    redes: [
+      ["modelo", "Modelo OSI e TCP/IP", []], ["ip", "IP e sub-redes", ["modelo"]], ["tcp", "TCP e UDP", ["modelo"]], ["switching", "Switches e VLANs", ["modelo"]], ["wifi", "Wi-Fi", ["modelo"]],
+      ["portas", "Portas", ["tcp"]], ["dns", "DNS", ["ip"]], ["dhcp", "DHCP", ["ip"]], ["rot", "Roteamento", ["ip"]], ["ipv6", "IPv6", ["ip"]],
+      ["tls", "TLS e HTTPS", ["tcp", "cripto.assim"]], ["nat", "NAT", ["rot"]], ["lb", "Balanceadores", ["rot"]], ["vpn", "VPN", ["rot", "cripto.simetrica"]],
+      ["cdn", "CDN", ["dns"]], ["sdn", "Redes definidas por software", ["switching", "devops.iac"]], ["qkd", "Distribuição quântica de chaves", ["quantum.emaranhamento", "cripto.troca"]]
+    ],
+    devops: [
+      ["cloud", "Fundamentos de nuvem", ["redes.ip"]], ["cicd", "CI/CD", ["fund.git", "linux.ssh"]], ["containers", "Containers (Docker)", ["linux.processos"]], ["ansible", "Ansible", ["linux.ssh"]],
+      ["obs", "Observabilidade", ["linux.logs"]], ["aws", "AWS", ["cloud"]], ["azure", "Azure", ["cloud"]], ["gcp", "Google Cloud", ["cloud"]], ["iac", "Terraform (IaC)", ["cloud"]],
+      ["serverless", "Serverless", ["cloud"]], ["finops", "Custos de nuvem (FinOps)", ["cloud"]], ["k8s", "Kubernetes", ["containers"]], ["prometheus", "Prometheus e Grafana", ["obs"]],
+      ["sre", "SRE", ["obs"]], ["helm", "Helm", ["k8s"]], ["gitops", "GitOps", ["k8s", "fund.git"]]
+    ],
+    linux: [
+      ["terminal", "Terminal", []], ["windows", "Windows e PowerShell", ["terminal"]], ["navegacao", "Navegação", ["terminal"]], ["arquivos", "Arquivos", ["terminal"]], ["pacotes", "Pacotes", ["terminal"]],
+      ["permissoes", "Permissões", ["navegacao"]], ["pipes", "Pipes", ["navegacao"]], ["editores", "Editores (vim e nano)", ["arquivos"]], ["ssh", "SSH", ["pacotes"]],
+      ["processos", "Processos", ["permissoes"]], ["variaveis", "Variáveis de ambiente", ["editores"]], ["script", "Shell script", ["pipes", "editores"]], ["logs", "Logs", ["pipes"]],
+      ["cron", "Cron", ["script"]], ["systemd", "systemd", ["processos"]], ["so", "Sistemas operacionais", ["processos"]], ["memoria", "Memória e escalonamento", ["so"]], ["kernel", "Kernel e drivers", ["so", "hw.arq"]]
+    ],
+    back: [
+      ["http", "HTTP", ["redes.tcp"]], ["python", "Python", ["fund.funcoes"]], ["node", "Node.js", ["front.js"]], ["csharp", "C# e .NET", ["fund.poo"]], ["java", "Java", ["fund.poo"]],
+      ["go", "Go", ["fund.funcoes"]], ["rust", "Rust", ["fund.funcoes"]], ["testes", "Testes automatizados", ["fund.funcoes"]], ["rest", "APIs REST", ["http"]], ["websockets", "WebSockets", ["http"]],
+      ["graphql", "GraphQL", ["rest"]], ["grpc", "gRPC", ["rest"]], ["auth", "Autenticação", ["rest"]], ["filas", "Mensageria", ["rest"]], ["cache", "Cache", ["rest"]],
+      ["oauth", "OAuth e OpenID", ["auth"]], ["orm", "ORM", ["dados.sql"]]
+    ],
+    arq: [
+      ["solid", "SOLID", ["fund.poo"]], ["patterns", "Padrões de projeto", ["fund.poo"]], ["tdd", "TDD", ["back.testes"]], ["refatoracao", "Refatoração", ["back.testes"]],
+      ["clean", "Arquitetura limpa", ["solid"]], ["eventos", "Arquitetura orientada a eventos", ["back.filas"]], ["escala", "Escalabilidade", ["back.cache", "redes.lb"]],
+      ["ddd", "DDD", ["clean"]], ["monolito", "Monólito modular", ["clean"]], ["cqrs", "CQRS", ["eventos"]], ["distribuidos", "Sistemas distribuídos", ["escala"]],
+      ["micro", "Microsserviços", ["monolito", "devops.containers"]], ["cap", "Teorema CAP", ["distribuidos"]], ["consenso", "Consenso (Raft e Paxos)", ["distribuidos"]],
+      ["sysdesign", "System design", ["distribuidos"]], ["apigw", "API Gateway", ["micro"]]
+    ],
+    dados: [
+      ["sql", "SQL", ["fund.logica"]], ["model", "Modelagem relacional", ["sql"]], ["idx", "Índices", ["sql"]], ["tx", "Transações", ["sql"]], ["postgres", "PostgreSQL", ["sql"]],
+      ["sqlserver", "SQL Server", ["sql"]], ["sqlite", "SQLite", ["sql"]], ["etl", "ETL e pipelines", ["sql"]], ["nosql", "NoSQL", ["model"]], ["mongo", "MongoDB", ["nosql"]],
+      ["redis", "Redis", ["nosql"]], ["dw", "Data warehouse", ["etl"]], ["bigdata", "Big Data (Spark)", ["etl"]], ["streaming", "Streaming (Kafka)", ["bigdata", "back.filas"]], ["vetorial", "Bancos vetoriais", ["nosql", "ml.embeddings"]]
+    ],
+    ml: [
+      ["pandas", "Análise com Python", ["back.python", "fund.prob"]], ["viz", "Visualização de dados", ["pandas"]], ["ml", "Machine learning", ["pandas", "fund.algebra"]],
+      ["regressao", "Regressão e classificação", ["ml"]], ["arvores", "Árvores e ensembles", ["ml"]], ["dl", "Deep learning", ["ml"]], ["rl", "Aprendizado por reforço", ["ml"]],
+      ["mlops", "MLOps", ["ml", "devops.cicd"]], ["cnn", "Visão computacional", ["dl"]], ["nlp", "Processamento de linguagem", ["dl"]], ["gpu", "GPU e CUDA", ["dl", "hw.arq"]],
+      ["transformers", "Transformers", ["nlp"]], ["embeddings", "Embeddings", ["transformers"]], ["quantml", "ML quântico", ["ml", "quantum.algoritmos"]]
+    ],
+    ia: [
+      ["prompt", "Pedir bem", []], ["aval", "Avaliar respostas", ["prompt"]], ["limites", "Limites da IA", ["aval"]], ["evals", "Avaliação de modelos (evals)", ["aval"]],
+      ["llm", "Como LLMs funcionam", ["aval", "ml.transformers"]], ["contexto", "Janela de contexto", ["llm"]], ["tools", "Uso de ferramentas", ["llm"]], ["multimodal", "Multimodal", ["llm"]],
+      ["rag", "RAG", ["llm", "dados.vetorial"]], ["finetune", "Fine-tuning", ["llm", "ml.dl"]], ["mcp", "MCP", ["tools"]], ["agentes", "Agentes", ["tools", "linux.terminal"]],
+      ["segia", "Segurança em IA (prompt injection)", ["agentes", "cyber.owasp"]]
+    ]
+  };
+  // Pontes extras que não são pré-requisito, mas ligam mundos
+  const BRIDGES = [["front.js", "ia.prompt"], ["dados.vetorial", "ia.rag"], ["cripto.zk", "cyber.iam"], ["quantum.grover", "cripto.simetrica"], ["ux.pesquisa", "ia.evals"], ["games.shaders", "ml.gpu"], ["hw.iot", "cyber.hardening"], ["devops.k8s", "arq.micro"], ["linux.windows", "cyber.blueteam"]];
+
+  // Perfil de exemplo (modo "Meu mapa")
+  const EXAMPLE = {
+    "fund.logica": ["dominado"], "fund.tipos": ["dominado"], "fund.controle": ["dominado"], "fund.funcoes": ["treinando", 3], "fund.git": ["ia"],
+    "front.html": ["dominado"], "front.css": ["dominado"], "front.js": ["treinando", 3], "front.resp": ["ia"], "front.comp": ["treinando", 1], "front.fetch": ["ia"],
+    "back.http": ["treinando", 2], "back.python": ["ia"], "dados.sql": ["treinando", 1],
+    "linux.terminal": ["dominado"], "linux.windows": ["dominado"], "linux.navegacao": ["dominado"], "linux.pipes": ["ia"], "linux.permissoes": ["treinando", 2], "linux.pacotes": ["treinando", 1], "linux.ssh": ["treinando", 1],
+    "ia.prompt": ["ia"], "ia.aval": ["treinando", 2]
+  };
+  // Dados do dev: injetados pelo gerador do plugin em window.SKILLVERSE_DATA (nada vem embutido no modelo)
+  const DATA = window.SKILLVERSE_DATA || null;
+  const REAL = (DATA && DATA.real) || {};
+  const EVID = (DATA && DATA.evid) || {};
+  const FORA = (DATA && DATA.fora) || [];
+  const RES = (DATA && DATA.resumo) || {};
+  const ACTIVE = ["dominado", "ia", "treinando"];
+  const STATUS_TXT = { dominado: "Dominado", ia: "Com ajuda da IA", treinando: "Em treinamento", perto: "Ao seu alcance", neblina: "Na neblina", neutro: "" };
+
+  // ================= Montagem =================
+  const A = {}; AREAS.forEach(a => A[a.id] = a);
+  const N = {};
+  for (const a in SK) SK[a].forEach(([id, nome, deps]) => {
+    const key = a + "." + id;
+    N[key] = { key, a, nome, deps: deps.map(d => d.includes(".") ? d : a + "." + d) };
+  });
+  const problems = [];
+  for (const k in N) N[k].deps = N[k].deps.filter(d => { if (!N[d]) { problems.push(k + " -> " + d); return false; } return true; });
+  if (problems.length) console.warn("Ligações inválidas:", problems);
+  const LINKS = [];
+  for (const k in N) N[k].deps.forEach(d => LINKS.push({ a: d, b: k, cross: N[d].a !== N[k].a, bridge: false }));
+  BRIDGES.forEach(([x, y]) => { if (N[x] && N[y]) LINKS.push({ a: x, b: y, cross: true, bridge: true }); else problems.push("ponte " + x + " " + y); });
+  const NEIGH = {}; for (const k in N) NEIGH[k] = { deps: [], next: [], bridges: [] };
+  LINKS.forEach(l => { if (l.bridge) { NEIGH[l.a].bridges.push(l.b); NEIGH[l.b].bridges.push(l.a); } else { NEIGH[l.b].deps.push(l.a); NEIGH[l.a].next.push(l.b); } });
+
+  // ---- Posições na esfera: "você" no polo da frente; áreas como fatias em volta ----
+  const DEG = Math.PI / 180;
+  function depthOf(k) {
+    if (N[k]._d !== undefined) return N[k]._d;
+    N[k]._d = 0;
+    const same = N[k].deps.filter(d => N[d].a === N[k].a);
+    return (N[k]._d = same.length ? 1 + Math.max(...same.map(depthOf)) : 0);
+  }
+  function sph(d, th) { return [Math.sin(d) * Math.cos(th), Math.sin(d) * Math.sin(th), Math.cos(d)]; }
+  // ---- Física: não existe centro. Cada ligação puxa, todo mundo empurra,
+  //      e a massa de uma habilidade é quanto o resto do universo depende dela. ----
+  const nv = v => { const l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; };
+  const KEYS = Object.keys(N), NK = KEYS.length;
+  KEYS.forEach((k, i) => { N[k].i = i; N[k].deg = 0; });
+  LINKS.forEach(l => { N[l.a].deg++; N[l.b].deg++; });
+  KEYS.forEach(k => { N[k].mass = 1 + N[k].deg * 0.3; });
+  const PHYS = {
+    rep: 0.0001,                                   // empurrão entre todos
+    k: 2.5,                                        // força das molas
+    len: { dentro: 0.10, entre: 0.16, ponte: 0.24 }, // tamanho ideal de cada elo
+    w: { dentro: 1, entre: 0.55, ponte: 0.25 },    // força de cada tipo de elo
+    coesao: 0.15                                   // atração de quem é da mesma área
+  };
+  LINKS.forEach(l => { l.t = l.bridge ? "ponte" : l.cross ? "entre" : "dentro"; });
+  // Big Bang: tudo nasce num ponto e a física espalha
+  let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  KEYS.forEach(k => { N[k].v = nv([(rnd() - .5) * .3, (rnd() - .5) * .3, 1]); });
+  const P3 = new Float64Array(NK * 3), F3 = new Float64Array(NK * 3);
+  function simStep(alpha) {
+    KEYS.forEach((k, i) => { const v = N[k].v; P3[i * 3] = v[0]; P3[i * 3 + 1] = v[1]; P3[i * 3 + 2] = v[2]; });
+    F3.fill(0);
+    for (let i = 0; i < NK; i++) {
+      const mi = N[KEYS[i]].mass;
+      for (let j = i + 1; j < NK; j++) {
+        const dx = P3[i * 3] - P3[j * 3], dy = P3[i * 3 + 1] - P3[j * 3 + 1], dz = P3[i * 3 + 2] - P3[j * 3 + 2];
+        const d2 = dx * dx + dy * dy + dz * dz + 1e-4, d = Math.sqrt(d2), mj = N[KEYS[j]].mass;
+        const f = PHYS.rep * mi * mj / d2 / d;
+        F3[i * 3] += dx * f / mi; F3[i * 3 + 1] += dy * f / mi; F3[i * 3 + 2] += dz * f / mi;
+        F3[j * 3] -= dx * f / mj; F3[j * 3 + 1] -= dy * f / mj; F3[j * 3 + 2] -= dz * f / mj;
+      }
+    }
+    LINKS.forEach(l => {
+      const a = N[l.a].i, b = N[l.b].i;
+      const dx = P3[b * 3] - P3[a * 3], dy = P3[b * 3 + 1] - P3[a * 3 + 1], dz = P3[b * 3 + 2] - P3[a * 3 + 2];
+      const d = Math.sqrt(dx * dx + dy * dy + dz * dz) + 1e-6, f = PHYS.k * PHYS.w[l.t] * (d - PHYS.len[l.t]) / d;
+      const ma = N[l.a].mass, mb = N[l.b].mass;
+      F3[a * 3] += dx * f / ma; F3[a * 3 + 1] += dy * f / ma; F3[a * 3 + 2] += dz * f / ma;
+      F3[b * 3] -= dx * f / mb; F3[b * 3 + 1] -= dy * f / mb; F3[b * 3 + 2] -= dz * f / mb;
+    });
+    const cen = {}; AREAS.forEach(a => cen[a.id] = [0, 0, 0]);
+    KEYS.forEach((k, i) => { const c = cen[N[k].a]; c[0] += P3[i * 3]; c[1] += P3[i * 3 + 1]; c[2] += P3[i * 3 + 2]; });
+    for (const a in cen) cen[a] = nv(cen[a]);
+    KEYS.forEach((k, i) => {
+      const c = cen[N[k].a];
+      let fx = F3[i * 3] + PHYS.coesao * (c[0] - P3[i * 3]), fy = F3[i * 3 + 1] + PHYS.coesao * (c[1] - P3[i * 3 + 1]), fz = F3[i * 3 + 2] + PHYS.coesao * (c[2] - P3[i * 3 + 2]);
+      const p = N[k].v, dt = fx * p[0] + fy * p[1] + fz * p[2];
+      fx -= dt * p[0]; fy -= dt * p[1]; fz -= dt * p[2];
+      let sx = fx * alpha, sy = fy * alpha, sz = fz * alpha; const sl = Math.hypot(sx, sy, sz), mx = 0.04;
+      if (sl > mx) { sx *= mx / sl; sy *= mx / sl; sz *= mx / sl; }
+      N[k].v = nv([p[0] + sx, p[1] + sy, p[2] + sz]);
+    });
+  }
+  const SIM_STEPS = 420; let simDone = 0, homed = false;
+  const simAlpha = () => 0.9 * Math.pow(1 - simDone / SIM_STEPS, 1.5) + 0.03;
+  function centroid(list) { const c = [0, 0, 0]; list.forEach(k => { const v = N[k].v; c[0] += v[0]; c[1] += v[1]; c[2] += v[2]; }); return nv(c); }
+  const areaKeys = {}; AREAS.forEach(a => areaKeys[a.id] = KEYS.filter(k => N[k].a === a.id));
+  const areaCenter = a => centroid(areaKeys[a]);
+
+  // ================= Estado =================
+  let mode = "uni", state = {}, simulated = false, selected = null, revealAt = {};
+  function resetState() { const src = mode === "real" ? REAL : EXAMPLE; state = {}; for (const k in N) state[k] = src[k] ? { s: src[k][0], p: src[k][1] } : { s: "bloqueado" }; simulated = false; revealAt = {}; }
+  resetState();
+  const isActive = k => ACTIVE.includes(state[k].s);
+  function areaVisible(a) {
+    if (mode === "uni" || a === "fund") return true;
+    for (const k in N) {
+      if (N[k].a !== a) continue;
+      if (isActive(k)) return true;
+      if (N[k].deps.some(d => N[d].a !== a && state[d].s === "dominado")) return true;
+    }
+    return false;
+  }
+  function vis(k) {
+    if (mode === "uni") return "neutro";
+    if (isActive(k)) return state[k].s;
+    const deps = N[k].deps;
+    if (deps.length && deps.every(isActive)) return "perto";
+    if (!deps.length && areaVisible(N[k].a)) return "perto";
+    return "neblina";
+  }
+
+  // ================= Câmera esférica =================
+  const cv = document.getElementById("cv"), ctx = cv.getContext("2d"), vp = document.getElementById("vp");
+  let W = 800, H = 600, dpr = 1, R = 1500, targetR = null;
+  let M = [1, 0, 0, 0, 1, 0, 0, 0, 1];
+  function mul(a, b) { const r = []; for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) r[i * 3 + j] = a[i * 3] * b[j] + a[i * 3 + 1] * b[3 + j] + a[i * 3 + 2] * b[6 + j]; return r; }
+  function rotAxis(k, t) {
+    const c = Math.cos(t), s = Math.sin(t), v = 1 - c, [x, y, z] = k;
+    return [c + x * x * v, x * y * v - z * s, x * z * v + y * s, y * x * v + z * s, c + y * y * v, y * z * v - x * s, z * x * v - y * s, z * y * v + x * s, c + z * z * v];
+  }
+  function ap(v) { return [M[0] * v[0] + M[1] * v[1] + M[2] * v[2], M[3] * v[0] + M[4] * v[1] + M[5] * v[2], M[6] * v[0] + M[7] * v[1] + M[8] * v[2]]; }
+  function resize() { const r = vp.getBoundingClientRect(); dpr = Math.min(2, window.devicePixelRatio || 1); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; }
+  new ResizeObserver(resize).observe(vp); resize();
+  const defaultR = () => Math.max(W, H) * 1.55;
+  R = defaultR();
+  function rotateBy(dx, dy) {
+    if (dx) M = mul(rotAxis([0, 1, 0], dx / R), M);
+    if (dy) M = mul(rotAxis([1, 0, 0], dy / R), M);
+  }
+  let flyTarget = null;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function flyTo(v, r) { flyTarget = v; if (r) targetR = r; if (reduce) { while (stepFly(1)); } }
+  function stepFly(f) {
+    if (!flyTarget) return false;
+    const p = ap(flyTarget), ang = Math.acos(Math.max(-1, Math.min(1, p[2])));
+    if (ang < 0.002) { flyTarget = null; return false; }
+    let ax = [p[1], -p[0], 0]; const l = Math.hypot(ax[0], ax[1]) || 1; ax = [ax[0] / l, ax[1] / l, 0];
+    M = mul(rotAxis(ax, ang * f), M);
+    return true;
+  }
+
+  // ================= Desenho =================
+  const css = getComputedStyle(document.documentElement);
+  const C = {}; ["night", "deep", "raise", "fog", "line", "text", "muted", "silver", "gold", "lit"].forEach(n => C[n] = css.getPropertyValue("--" + n).trim());
+  const FB = css.getPropertyValue("--body"), FD = css.getPropertyValue("--display");
+  const GRID = [];
+  const ll = (la, lo) => [Math.cos(la * DEG) * Math.sin(lo * DEG), Math.sin(la * DEG), Math.cos(la * DEG) * Math.cos(lo * DEG)];
+  for (let la = -75; la <= 75; la += 15) { const p = []; for (let lo = 0; lo <= 360; lo += 5) p.push(ll(la, lo)); GRID.push(p); }
+  for (let lo = 0; lo < 360; lo += 15) { const p = []; for (let la = -88; la <= 88; la += 4) p.push(ll(la, lo)); GRID.push(p); }
+  function wrap(s) {
+    if (s.length <= 16) return [s];
+    const mid = s.length / 2; let best = -1;
+    for (let i = 0; i < s.length; i++) if (s[i] === " " && (best < 0 || Math.abs(i - mid) < Math.abs(best - mid))) best = i;
+    return best < 0 ? [s] : [s.slice(0, best), s.slice(best + 1)];
+  }
+  const N_LABEL = {}; for (const k in N) N_LABEL[k] = wrap(N[k].nome);
+  function slerp(a, b, t) {
+    const o = Math.acos(Math.max(-1, Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2])));
+    if (o < 1e-4) return a; const s = Math.sin(o), k1 = Math.sin((1 - t) * o) / s, k2 = Math.sin(t * o) / s;
+    return [a[0] * k1 + b[0] * k2, a[1] * k1 + b[1] * k2, a[2] * k1 + b[2] * k2];
+  }
+  let hover = null, drawn = [];
+  function fade(a, now) { return revealAt[a] ? Math.min(1, (now - revealAt[a]) / 1800) : 1; }
+
+  function draw(now) {
+    const cx = W / 2, cy = H / 2;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = C.night; ctx.fillRect(0, 0, W, H);
+    const P = r => [cx + R * r[0], cy - R * r[1]];
+    // esfera
+    const g = ctx.createRadialGradient(cx - R * 0.25, cy - R * 0.3, R * 0.05, cx, cy, R);
+    g.addColorStop(0, "#1d2846"); g.addColorStop(0.75, "#121a30"); g.addColorStop(1, "#0b1020");
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
+    const rim = ctx.createRadialGradient(cx, cy, R * 0.92, cx, cy, R * 1.06);
+    rim.addColorStop(0, "rgba(111,147,255,0)"); rim.addColorStop(0.6, "rgba(111,147,255,0.16)"); rim.addColorStop(1, "rgba(111,147,255,0)");
+    ctx.fillStyle = rim; ctx.beginPath(); ctx.arc(cx, cy, R * 1.06, 0, Math.PI * 2); ctx.fill();
+    // grade (anéis em volta de você e raios das áreas)
+    ctx.lineWidth = 1;
+    GRID.forEach(line => {
+      ctx.beginPath(); let pen = false;
+      line.forEach(v => { const r = ap(v); if (r[2] > 0) { const p = P(r); pen ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); pen = true; } else pen = false; });
+      ctx.strokeStyle = "rgba(152,161,184,0.07)"; ctx.stroke();
+    });
+    const zs = Math.max(0.55, Math.min(1.35, R / 1500));
+    const selN = selected && selected.type === "node" ? selected.id : null;
+    const hl = new Set(); if (selN) { hl.add(selN); [...NEIGH[selN].deps, ...NEIGH[selN].next, ...NEIGH[selN].bridges].forEach(x => hl.add(x)); }
+    const selA = selected && selected.type === "area" ? selected.id : null;
+    // ligações
+    LINKS.forEach(l => {
+      const na = N[l.a], nb = N[l.b];
+      if (!areaVisible(na.a) || !areaVisible(nb.a)) return;
+      const ra = ap(na.v), rb = ap(nb.v); if (ra[2] < -0.1 && rb[2] < -0.1) return;
+      const isHL = selN && (l.a === selN || l.b === selN);
+      let col, w = 1.2, dash = [];
+      if (mode === "uni") {
+        if (l.cross) { col = l.bridge ? "rgba(227,181,91,0.30)" : "rgba(195,203,220,0.20)"; dash = [6, 6]; }
+        else col = `hsla(${A[na.a].hue},45%,62%,0.35)`;
+      } else {
+        const both = isActive(l.a) && isActive(l.b);
+        col = both ? (state[l.a].s === "dominado" && state[l.b].s === "dominado" ? "rgba(227,181,91,0.8)" : "rgba(195,203,220,0.55)") : "rgba(58,68,98,0.9)";
+        w = both ? 1.8 : 1.1; if (!both) dash = [3, 6];
+      }
+      if (selN && !isHL) col = "rgba(58,68,98,0.35)";
+      if (isHL) { col = "rgba(227,181,91,0.95)"; w = 2.4; }
+      ctx.globalAlpha = Math.min(fade(na.a, now), fade(nb.a, now));
+      ctx.strokeStyle = col; ctx.lineWidth = w * zs; ctx.setLineDash(dash);
+      ctx.beginPath(); let pen = false;
+      const n = l.cross ? 28 : 8;
+      for (let i = 0; i <= n; i++) {
+        const r = ap(slerp(na.v, nb.v, i / n));
+        if (r[2] > 0) { const p = P(r); pen ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); pen = true; } else pen = false;
+      }
+      ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
+    });
+    // nomes das áreas
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    AREAS.forEach(ar => {
+      if (!areaVisible(ar.id)) return;
+      const r = ap(areaCenter(ar.id)); if (r[2] < 0.15) return;
+      const p = P(r);
+      ctx.globalAlpha = Math.min(1, r[2] * 1.3) * fade(ar.id, now) * (selA && selA !== ar.id ? 0.3 : 0.55);
+      ctx.font = Math.round(24 * zs * (0.6 + 0.4 * r[2])) + "px " + FD;
+      ctx.fillStyle = `hsl(${ar.hue},60%,75%)`;
+      ctx.fillText(ar.nome, p[0], p[1]);
+      ctx.globalAlpha = 1;
+    });
+    // nós, do fundo para a frente
+    const list = [];
+    for (const k in N) { if (!areaVisible(N[k].a)) continue; const r = ap(N[k].v); if (r[2] > 0.02) list.push([k, r]); }
+    list.sort((x, y) => x[1][2] - y[1][2]);
+    drawn = [];
+    const labels = [];
+    list.forEach(([k, r]) => {
+      const n = N[k], v = vis(k), p = P(r), depth = 0.35 + 0.65 * r[2], s = zs * (0.55 + 0.45 * r[2]), rad = (9 + 3.4 * Math.sqrt(n.deg)) * s;
+      let alpha = depth * fade(n.a, now);
+      if (selN && !hl.has(k)) alpha *= 0.35;
+      if (selA && n.a !== selA) alpha *= 0.4;
+      ctx.globalAlpha = alpha;
+      const hue = A[n.a].hue;
+      if (v === "neutro") {
+        ctx.fillStyle = `hsl(${hue},30%,20%)`; ctx.beginPath(); ctx.arc(p[0], p[1], rad, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = `hsl(${hue},55%,62%)`; ctx.lineWidth = 2 * s; ctx.stroke();
+        ctx.strokeStyle = `hsla(${hue},55%,62%,0.25)`; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(p[0], p[1], rad * 1.28, 0, Math.PI * 2); ctx.stroke();
+      } else if (v === "neblina") {
+        ctx.fillStyle = "rgba(40,48,72,0.8)"; ctx.beginPath(); ctx.arc(p[0], p[1], rad * 0.55, 0, Math.PI * 2); ctx.fill();
+      } else if (v === "perto") {
+        ctx.fillStyle = C.deep; ctx.beginPath(); ctx.arc(p[0], p[1], rad, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = C.muted; ctx.lineWidth = 1.4 * s; ctx.setLineDash([4 * s, 4 * s]); ctx.stroke(); ctx.setLineDash([]);
+      } else {
+        const lg = ctx.createRadialGradient(p[0], p[1] - rad * 0.3, rad * 0.1, p[0], p[1], rad);
+        lg.addColorStop(0, "#9bb4ff"); lg.addColorStop(1, "#3d56a8");
+        ctx.fillStyle = lg; ctx.beginPath(); ctx.arc(p[0], p[1], rad, 0, Math.PI * 2); ctx.fill();
+        if (v === "dominado") { ctx.shadowColor = C.gold; ctx.shadowBlur = 14 * s; ctx.strokeStyle = C.gold; ctx.lineWidth = 3 * s; ctx.stroke(); ctx.shadowBlur = 0;
+          ctx.strokeStyle = "rgba(227,181,91,0.45)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(p[0], p[1], rad * 1.3, 0, Math.PI * 2); ctx.stroke(); }
+        else if (v === "ia") { ctx.strokeStyle = C.silver; ctx.lineWidth = 3 * s; ctx.stroke(); }
+        else { ctx.strokeStyle = C.line; ctx.lineWidth = 3 * s; ctx.stroke(); ctx.strokeStyle = C.silver; ctx.lineCap = "round"; ctx.beginPath(); ctx.arc(p[0], p[1], rad, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (state[k].p || 1) / 5); ctx.stroke(); ctx.lineCap = "butt"; }
+      }
+      if (k === selN || k === hover) { ctx.strokeStyle = C.lit; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(p[0], p[1], rad * 1.5, 0, Math.PI * 2); ctx.stroke(); }
+      // rótulo
+      if (r[2] > 0.3 && ((s > 0.5 && (n.deg >= 3 || zs > 0.95 || ACTIVE.includes(v))) || k === hover || k === selN || hl.has(k))) {
+        const fs = Math.max(9, Math.round(12.5 * s));
+        const lines = v === "neblina" ? ["???"] : N_LABEL[k];
+        // prioridade: selecionado/hover > dominado > com a IA > treinando > peso do nó
+        const pri = (k === selN || k === hover ? 1000 : 0) + (hl.has(k) ? 500 : 0) + ({ dominado: 300, ia: 200, treinando: 100 }[v] || 0) + n.deg + r[2];
+        labels.push({ k, x: p[0], y: p[1] + rad + fs * 0.9, fs, lines, v, alpha, pri });
+      }
+      ctx.globalAlpha = 1;
+      drawn.push({ k, x: p[0], y: p[1], rad });
+    });
+    // rótulos por cima dos nós, sem encavalar: os mais importantes primeiro; quem colide fica sem rótulo até aproximar
+    labels.sort((a, b) => b.pri - a.pri);
+    const placed = [];
+    ctx.shadowColor = "rgba(0,0,0,0.9)";
+    labels.forEach(L => {
+      ctx.font = (L.k === selN ? "600 " : "") + L.fs + "px " + FB;
+      const w = Math.max(...L.lines.map(t => ctx.measureText(t).width)) + 4;
+      const box = [L.x - w / 2, L.y - L.fs * 0.85, L.x + w / 2, L.y - L.fs * 0.85 + L.lines.length * L.fs * 1.1];
+      if (L.pri < 1000 && placed.some(b => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1])) return;
+      placed.push(box);
+      ctx.globalAlpha = L.alpha; ctx.shadowBlur = 4;
+      ctx.fillStyle = L.v === "neblina" || L.v === "perto" ? C.muted : C.text;
+      L.lines.forEach((t, i) => ctx.fillText(t, L.x, L.y + i * L.fs * 1.1));
+    });
+    ctx.shadowBlur = 0; ctx.globalAlpha = 1;
+    if (simDone < SIM_STEPS) {
+      ctx.globalAlpha = 0.8; ctx.fillStyle = C.muted; ctx.font = "13px " + FB; ctx.textAlign = "left";
+      ctx.fillText("O universo está se acomodando…", 14, H - 18); ctx.textAlign = "center"; ctx.globalAlpha = 1;
+    }
+  }
+  // Para onde a câmera olha: no universo, a estrela mais pesada; no seu mapa, o centro das suas luzes
+  function home() {
+    if (mode === "uni") return N[KEYS.reduce((a, b) => N[b].deg > N[a].deg ? b : a)].v;
+    const lit = KEYS.filter(isActive);
+    const c = [0, 0, 0]; lit.forEach(k => { const w = state[k].s === "dominado" ? 3 : state[k].s === "ia" ? 2 : 1; c[0] += N[k].v[0] * w; c[1] += N[k].v[1] * w; c[2] += N[k].v[2] * w; });
+    return nv(c);
+  }
+
+  function loop(now) {
+    if (simDone < SIM_STEPS) {
+      for (let i = 0; i < 3 && simDone < SIM_STEPS; i++) { simStep(simAlpha()); simDone++; }
+    }
+    if (!homed && simDone >= SIM_STEPS) {
+      homed = true; flyTo(home(), defaultR());
+      // link direto: mapa.html#no=front.react abre esse nó; #modo=uni abre o universo completo
+      const h = new URLSearchParams(location.hash.slice(1));
+      if (h.get("modo") === "uni") setMode("uni");
+      if (h.get("no") && N[h.get("no")]) select({ type: "node", id: h.get("no") });
+      if (+h.get("zoom") > 0) targetR = clampR(Math.min(W, H) * +h.get("zoom"));
+    }
+    if (flyTarget) stepFly(0.1);
+    if (targetR) { R += (targetR - R) * 0.12; if (Math.abs(targetR - R) < 1) { R = targetR; targetR = null; } }
+    draw(now);
+    requestAnimationFrame(loop);
+  }
+
+  // ================= Interação =================
+  function pick(px, py) {
+    for (let i = drawn.length - 1; i >= 0; i--) { const d = drawn[i]; if (Math.hypot(d.x - px, d.y - py) < Math.max(12, d.rad * 1.2)) return d.k; }
+    return null;
+  }
+  const pointers = new Map(); let moved = 0, pinch0 = null;
+  const loc = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  cv.addEventListener("pointerdown", e => { cv.setPointerCapture(e.pointerId); pointers.set(e.pointerId, loc(e)); moved = 0; flyTarget = null; if (pointers.size === 1) cv.classList.add("dragging"); });
+  cv.addEventListener("pointermove", e => {
+    const p = loc(e);
+    if (!pointers.has(e.pointerId)) { const h = pick(p[0], p[1]); hover = h && h !== "__voce" ? h : null; cv.classList.toggle("pointer", !!h); return; }
+    const prev = pointers.get(e.pointerId); pointers.set(e.pointerId, p);
+    if (pointers.size === 2) { const [a, b] = [...pointers.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch0) { R = clampR(R * d / pinch0); targetR = null; } pinch0 = d; moved += 10; return; }
+    const dx = p[0] - prev[0], dy = p[1] - prev[1]; moved += Math.abs(dx) + Math.abs(dy);
+    rotateBy(dx, dy);
+  });
+  const up = e => {
+    const wasClick = pointers.size === 1 && moved < 6;
+    pointers.delete(e.pointerId); if (pointers.size < 2) pinch0 = null; if (!pointers.size) cv.classList.remove("dragging");
+    if (wasClick && e.type === "pointerup") {
+      const p = loc(e), h = pick(p[0], p[1]);
+      if (h === "__voce") select({ type: "overview" });
+      else if (h) select({ type: "node", id: h });
+    }
+  };
+  cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
+  cv.addEventListener("pointerleave", () => { hover = null; });
+  const clampR = r => Math.max(Math.min(W, H) * 0.42, Math.min(Math.max(W, H) * 4.5, r));
+  cv.addEventListener("wheel", e => { e.preventDefault(); targetR = clampR((targetR || R) * (e.deltaY > 0 ? 0.88 : 1.14)); }, { passive: false });
+  cv.addEventListener("keydown", e => {
+    const s = 40;
+    if (e.key === "ArrowLeft") rotateBy(s, 0); else if (e.key === "ArrowRight") rotateBy(-s, 0);
+    else if (e.key === "ArrowUp") rotateBy(0, s); else if (e.key === "ArrowDown") rotateBy(0, -s);
+    else if (e.key === "+" || e.key === "=") targetR = clampR(R * 1.2); else if (e.key === "-") targetR = clampR(R / 1.2);
+    else return; e.preventDefault();
+  });
+  document.getElementById("zin").addEventListener("click", () => { targetR = clampR((targetR || R) * 1.3); });
+  document.getElementById("zout").addEventListener("click", () => { targetR = clampR((targetR || R) / 1.3); });
+  document.getElementById("zhome").addEventListener("click", () => { flyTo(home(), defaultR()); select({ type: "overview" }, true); });
+
+  function select(s, noFly) {
+    selected = s;
+    if (!noFly) {
+      if (s.type === "node") flyTo(N[s.id].v);
+      else if (s.type === "area") flyTo(areaCenter(s.id), Math.max(W, H) * 1.3);
+    }
+    renderPanel();
+  }
+
+  // ---- busca ----
+  const dl = document.getElementById("skills");
+  dl.innerHTML = Object.keys(N).map(k => `<option value="${N[k].nome}">${A[N[k].a].nome}</option>`).join("");
+  const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  function findSkill(q) { q = norm(q.trim()); if (!q) return null; const ks = Object.keys(N); return ks.find(k => norm(N[k].nome) === q) || ks.find(k => norm(N[k].nome).includes(q)); }
+  const qi = document.getElementById("q");
+  qi.addEventListener("change", () => { const k = findSkill(qi.value); if (k) { if (!areaVisible(N[k].a)) setMode("uni"); select({ type: "node", id: k }); targetR = Math.max(R, Math.max(W, H) * 1.6); } });
+  qi.addEventListener("keydown", e => { if (e.key === "Enter") qi.dispatchEvent(new Event("change")); });
+
+  // ---- modos ----
+  const tb = document.getElementById("tbText"), simBtn = document.getElementById("simBtn");
+  function setMode(m) {
+    mode = m; [["mUni", "uni"], ["mReal", "real"], ["mMeu", "meu"]].forEach(([id, v]) => document.getElementById(id).setAttribute("aria-pressed", m === v));
+    simBtn.hidden = m !== "meu"; resetState(); simBtn.textContent = "Simular: dominar Permissões";
+    tb.textContent = m === "uni" ? "17 áreas, todas ligadas entre si. As linhas tracejadas atravessam de uma área para outra."
+      : m === "real" ? "Seu mapa de verdade, lido das suas sessões no Claude Code. Clique num nó aceso para ver o que a leitura encontrou."
+      : "Só aparece o que as habilidades deste perfil já alcançaram. O resto do universo continua escondido.";
+    selected = { type: "overview" }; renderLegend(); renderStats(); renderPanel();
+  }
+  document.getElementById("mUni").addEventListener("click", () => setMode("uni"));
+  document.getElementById("mReal").addEventListener("click", () => { setMode("real"); flyTo(home(), defaultR()); });
+  document.getElementById("mMeu").addEventListener("click", () => { setMode("meu"); flyTo(home(), defaultR()); });
+  simBtn.addEventListener("click", () => {
+    if (!simulated) {
+      state["linux.permissoes"] = { s: "dominado" }; simulated = true; revealAt.cyber = performance.now();
+      select({ type: "area", id: "cyber", discovered: true });
+      simBtn.textContent = "Voltar ao exemplo"; tb.textContent = "Permissões dominado: Cibersegurança se abriu no mapa.";
+    } else { setMode("meu"); }
+    renderStats();
+  });
+
+  // ================= Painel =================
+  const panel = document.getElementById("panel");
+  const sw = a => `<span class="sw" style="background:hsl(${A[a].hue},55%,62%)"></span>`;
+  function li(k) {
+    const v = vis(k), hidden = mode === "meu" && !areaVisible(N[k].a);
+    if (hidden) return "";
+    const st = v === "neutro" ? A[N[k].a].nome : STATUS_TXT[v] + (v === "treinando" ? " " + state[k].p + "/5" : "");
+    return `<li><button type="button" data-node="${k}">${mode === "uni" ? sw(N[k].a) : `<span class="dot ${v}"></span>`}<span>${v === "neblina" ? "???" : N[k].nome}</span><span class="st">${st}</span></button></li>`;
+  }
+  function renderPanel() {
+    const s = selected || { type: "overview" };
+    if (s.type === "overview") {
+      const areas = AREAS.filter(a => areaVisible(a.id));
+      panel.innerHTML = mode === "uni" ? `
+        <div><span class="chip">Universo completo</span><h2>Tudo está ligado</h2></div>
+        <p>Não existe área isolada. A criptografia pós-quântica nasce da computação quântica e chega no TLS das redes. Os agentes de IA dependem do terminal do Linux. O Front encosta no Back, que encosta nos Dados, que alimentam a IA.</p>
+        <div class="sec cols"><h3>Áreas</h3><ul>${areas.map(a => `<li><button type="button" data-area="${a.id}">${sw(a.id)}<span>${a.nome}</span></button></li>`).join("")}</ul></div>
+        <p class="note">Nesta versão aparecem os nomes e as ligações. As explicações de cada habilidade entram depois.</p>` : mode === "real" ? `
+        <div><span class="chip">Lido das suas sessões</span><h2>${RES.titulo || "Seu mapa de verdade"}</h2>${RES.cargo ? `<div class="note">No mercado: ${RES.cargo}</div>` : ""}</div>
+        <p>${RES.sessoes || 0} sessões em ${RES.projetos || 0} projetos, lidas só nesta máquina. ${RES.retrato || ""}</p>
+        ${RES.brilha ? `<div class="sec"><h3>Onde você brilha</h3><p>${RES.brilha}</p></div>` : ""}
+        ${RES.explorando ? `<div class="sec"><h3>Onde você está explorando</h3><p>${RES.explorando}</p></div>` : ""}
+        ${RES.autonomia ? `<div class="sec"><h3>Autonomia com a IA</h3><p>${RES.autonomia}</p></div>` : ""}
+        <div class="sec"><h3>Regiões abertas</h3><ul>${areas.map(a => { const ks = Object.keys(N).filter(k => N[k].a === a.id); return `<li><button type="button" data-area="${a.id}"><span class="dot ${ks.some(k => state[k].s === "dominado") ? "dominado" : ks.some(k => state[k].s === "ia") ? "ia" : "treinando"}"></span><span>${a.nome}</span><span class="st">${ks.filter(isActive).length} de ${ks.length}</span></button></li>`; }).join("")}</ul></div>
+        ${FORA.length ? `<div class="callout"><p><b>Fora do mapa:</b> ${FORA.join(", ")}. Ainda não existem no universo; entram como folhas e mundos novos.</p></div>` : ""}
+        <p class="note">${RES.nao_ve || "O que esta leitura não vê: tudo o que você faz sem perguntar para a IA."}</p>` : `
+        <div><span class="chip">Perfil de exemplo</span><h2>Seu mapa</h2></div>
+        <p>Este perfil começou pelo Front-end. Os fundamentos em volta de você foram acendendo, e as estradas levaram ao Back, aos Dados, ao Linux e à IA.</p>
+        <div class="sec"><h3>Regiões abertas</h3><ul>${areas.map(a => { const ks = Object.keys(N).filter(k => N[k].a === a.id); return `<li><button type="button" data-area="${a.id}"><span class="dot ${ks.some(k => state[k].s === "dominado") ? "dominado" : "treinando"}"></span><span>${a.nome}</span><span class="st">${ks.filter(isActive).length} de ${ks.length}</span></button></li>`; }).join("")}</ul></div>
+        <p class="note">O resto do universo não aparece nem como sombra. Cada região se abre quando uma habilidade forte chega até ela.</p>`;
+    } else if (s.type === "area") {
+      const ks = Object.keys(N).filter(k => N[k].a === s.id);
+      const outs = new Set(); ks.forEach(k => [...NEIGH[k].deps, ...NEIGH[k].next, ...NEIGH[k].bridges].forEach(o => { if (N[o].a !== s.id && areaVisible(N[o].a)) outs.add(N[o].a); }));
+      panel.innerHTML = `
+        <div><span class="chip ${s.discovered ? "descoberta" : ""}">${s.discovered ? "Região descoberta" : sw(s.id) + " Área"}</span><h2>${A[s.id].nome}</h2></div>
+        ${s.discovered ? `<div class="callout"><p>Dominar <b>Permissões</b> abriu esta região, que estava escondida. Ela já começa com nós ao seu alcance.</p></div>` : ""}
+        <div class="sec cols"><h3>${ks.length} habilidades</h3><ul>${ks.map(li).join("")}</ul></div>
+        ${outs.size ? `<div class="sec"><h3>Liga com</h3><p>${[...outs].map(a => `<button class="ghost" type="button" data-area="${a}" style="margin:0 6px 6px 0">${A[a].nome}</button>`).join("")}</p></div>` : ""}
+        <p><button class="ghost" type="button" data-overview="1">Voltar para você</button></p>`;
+    } else {
+      const k = s.id, n = N[k], v = vis(k), nb = NEIGH[k];
+      const sec = (t, arr) => { const items = arr.map(li).filter(Boolean); return items.length ? `<div class="sec"><h3>${t}</h3><ul>${items.join("")}</ul></div>` : ""; };
+      const crossAreas = new Set([...nb.deps, ...nb.next, ...nb.bridges].filter(o => N[o].a !== n.a).map(o => A[N[o].a].nome));
+      panel.innerHTML = `
+        <div><span class="chip ${v}">${v === "neutro" ? sw(n.a) + " " + A[n.a].nome : STATUS_TXT[v] + (v === "treinando" ? " · " + state[k].p + "/5" : "")}</span>
+        <h2>${v === "neblina" ? "Ainda escondido" : n.nome}</h2>${v !== "neutro" ? `<div class="note">em ${A[n.a].nome}</div>` : ""}</div>
+        ${v !== "neblina" ? `<p class="note">Massa ${n.deg}: ${n.deg >= 8 ? "uma estrela pesada, muita coisa gira em volta dela" : n.deg >= 4 ? "um planeta com várias órbitas" : "um corpo leve, poucas coisas dependem dele"}.</p>` : ""}
+        ${crossAreas.size && v !== "neblina" ? `<p class="note">Atravessa para: ${[...crossAreas].join(", ")}</p>` : ""}
+        ${v === "neblina" ? `<p>Este nó aparece quando você começar o que vem antes dele.</p>` : ""}
+        ${mode === "real" && EVID[k] ? `<div class="callout"><h3 style="margin:0 0 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)">O que a leitura encontrou</h3><ul style="margin:0;padding-left:18px">${EVID[k].map(e => `<li>${e}</li>`).join("")}</ul></div>` : ""}
+        ${sec("Vem antes", nb.deps)}
+        ${sec("Abre caminho para", nb.next)}
+        ${sec("Pontes com outros mundos", nb.bridges)}
+        <p><button class="ghost" type="button" data-area="${n.a}">Ver ${A[n.a].nome}</button></p>`;
+    }
+    panel.querySelectorAll("[data-node]").forEach(b => b.addEventListener("click", () => select({ type: "node", id: b.dataset.node })));
+    panel.querySelectorAll("[data-area]").forEach(b => b.addEventListener("click", () => select({ type: "area", id: b.dataset.area })));
+    panel.querySelectorAll("[data-overview]").forEach(b => b.addEventListener("click", () => { flyTo(home(), defaultR()); select({ type: "overview" }, true); }));
+  }
+  function renderStats() {
+    const el = document.getElementById("stats");
+    if (mode === "uni") {
+      const cross = LINKS.filter(l => l.cross).length;
+      el.innerHTML = `<div class="stat"><b>${AREAS.length}</b><span>áreas</span></div><div class="stat"><b>${Object.keys(N).length}</b><span>habilidades</span></div><div class="stat"><b>${LINKS.length}</b><span>ligações</span></div><div class="stat gold"><b>${cross}</b><span>entre áreas</span></div>`;
+    } else {
+      const c = { dominado: 0, ia: 0, treinando: 0 }; for (const k in state) if (c[state[k].s] !== undefined) c[state[k].s]++;
+      el.innerHTML = `<div class="stat"><b>${AREAS.filter(a => areaVisible(a.id)).length}</b><span>regiões abertas</span></div><div class="stat gold"><b>${c.dominado}</b><span>dominados</span></div><div class="stat silver"><b>${c.ia}</b><span>com a IA</span></div><div class="stat lit"><b>${c.treinando}</b><span>em treinamento</span></div>`;
+    }
+  }
+  function renderLegend() {
+    document.getElementById("legend").innerHTML = mode === "uni"
+      ? `<div><span class="sw" style="background:var(--muted)"></span>Cor = área</div><div>Linha contínua: dentro da área</div><div>Tracejada: atravessa para outra área</div><div style="color:var(--gold)">Tracejada dourada: ponte entre mundos</div>`
+      : `<div><span class="dot dominado"></span>Dominado</div><div><span class="dot ia"></span>Com a IA</div><div><span class="dot treinando"></span>Em treinamento</div><div><span class="dot perto"></span>Ao seu alcance</div><div><span class="dot"></span>Neblina</div>`;
+  }
+
+  window.__skillverse = { problems, total: Object.keys(N).length, links: LINKS.length, N, KEYS, LINKS, PHYS, done: () => simDone >= SIM_STEPS, reset: () => { seed = 11; KEYS.forEach(k => { N[k].v = nv([(rnd() - .5) * .3, (rnd() - .5) * .3, 1]); }); simDone = 0; }, runAll: () => { while (simDone < SIM_STEPS) { simStep(simAlpha()); simDone++; } } };
+  R = Math.min(W, H) * 0.44;
+  if (reduce) { while (simDone < SIM_STEPS) { simStep(simAlpha()); simDone++; } }
+  if (!DATA) document.getElementById("mReal").hidden = true;
+  setMode(DATA ? "real" : "uni");
+  requestAnimationFrame(loop);
+})();
+</script>

@@ -1,0 +1,1094 @@
+{
+ "areas": [
+  {
+   "id": "fund",
+   "nome": "Fundamentos"
+  },
+  {
+   "id": "ux",
+   "nome": "UX e Design"
+  },
+  {
+   "id": "front",
+   "nome": "Front-end"
+  },
+  {
+   "id": "mobile",
+   "nome": "Mobile"
+  },
+  {
+   "id": "games",
+   "nome": "Games e Gráficos"
+  },
+  {
+   "id": "hw",
+   "nome": "Hardware e Embarcados"
+  },
+  {
+   "id": "quantum",
+   "nome": "Computação Quântica"
+  },
+  {
+   "id": "cripto",
+   "nome": "Criptografia"
+  },
+  {
+   "id": "cyber",
+   "nome": "Cibersegurança"
+  },
+  {
+   "id": "redes",
+   "nome": "Redes"
+  },
+  {
+   "id": "devops",
+   "nome": "DevOps e Nuvem"
+  },
+  {
+   "id": "linux",
+   "nome": "Linux e SO"
+  },
+  {
+   "id": "back",
+   "nome": "Back-end"
+  },
+  {
+   "id": "arq",
+   "nome": "Arquitetura de Software"
+  },
+  {
+   "id": "dados",
+   "nome": "Bancos de Dados"
+  },
+  {
+   "id": "ml",
+   "nome": "Ciência de Dados e ML"
+  },
+  {
+   "id": "ia",
+   "nome": "IA Aplicada"
+  }
+ ],
+ "nos": [
+  {
+   "no": "fund.logica",
+   "nome": "Lógica de programação"
+  },
+  {
+   "no": "fund.tipos",
+   "nome": "Variáveis e tipos"
+  },
+  {
+   "no": "fund.controle",
+   "nome": "Condicionais e laços"
+  },
+  {
+   "no": "fund.funcoes",
+   "nome": "Funções"
+  },
+  {
+   "no": "fund.git",
+   "nome": "Git"
+  },
+  {
+   "no": "fund.matdisc",
+   "nome": "Matemática discreta"
+  },
+  {
+   "no": "fund.estruturas",
+   "nome": "Estruturas de dados"
+  },
+  {
+   "no": "fund.algoritmos",
+   "nome": "Algoritmos"
+  },
+  {
+   "no": "fund.complex",
+   "nome": "Complexidade (Big O)"
+  },
+  {
+   "no": "fund.recursao",
+   "nome": "Recursão"
+  },
+  {
+   "no": "fund.poo",
+   "nome": "Orientação a objetos"
+  },
+  {
+   "no": "fund.funcional",
+   "nome": "Programação funcional"
+  },
+  {
+   "no": "fund.algebra",
+   "nome": "Álgebra linear"
+  },
+  {
+   "no": "fund.prob",
+   "nome": "Probabilidade e estatística"
+  },
+  {
+   "no": "fund.debug",
+   "nome": "Depuração"
+  },
+  {
+   "no": "fund.regex",
+   "nome": "Expressões regulares"
+  },
+  {
+   "no": "ux.pesquisa",
+   "nome": "Pesquisa com usuários"
+  },
+  {
+   "no": "ux.ui",
+   "nome": "Design de interface"
+  },
+  {
+   "no": "ux.figma",
+   "nome": "Figma"
+  },
+  {
+   "no": "ux.tipografia",
+   "nome": "Tipografia e cor"
+  },
+  {
+   "no": "ux.arqinfo",
+   "nome": "Arquitetura de informação"
+  },
+  {
+   "no": "ux.usabilidade",
+   "nome": "Testes de usabilidade"
+  },
+  {
+   "no": "ux.prototipo",
+   "nome": "Prototipagem"
+  },
+  {
+   "no": "ux.designsys",
+   "nome": "Design system"
+  },
+  {
+   "no": "ux.microinter",
+   "nome": "Microinterações"
+  },
+  {
+   "no": "ux.acessivel",
+   "nome": "Design acessível"
+  },
+  {
+   "no": "front.html",
+   "nome": "HTML"
+  },
+  {
+   "no": "front.css",
+   "nome": "CSS"
+  },
+  {
+   "no": "front.js",
+   "nome": "JavaScript"
+  },
+  {
+   "no": "front.a11y",
+   "nome": "Acessibilidade"
+  },
+  {
+   "no": "front.resp",
+   "nome": "Responsivo"
+  },
+  {
+   "no": "front.ts",
+   "nome": "TypeScript"
+  },
+  {
+   "no": "front.dom",
+   "nome": "DOM e eventos"
+  },
+  {
+   "no": "front.comp",
+   "nome": "Componentes"
+  },
+  {
+   "no": "front.build",
+   "nome": "Bundlers (Vite)"
+  },
+  {
+   "no": "front.fetch",
+   "nome": "Consumo de APIs"
+  },
+  {
+   "no": "front.react",
+   "nome": "React"
+  },
+  {
+   "no": "front.vue",
+   "nome": "Vue"
+  },
+  {
+   "no": "front.estado",
+   "nome": "Gerência de estado"
+  },
+  {
+   "no": "front.ssr",
+   "nome": "SSR e Next.js"
+  },
+  {
+   "no": "front.webperf",
+   "nome": "Performance web"
+  },
+  {
+   "no": "front.pwa",
+   "nome": "PWA"
+  },
+  {
+   "no": "front.webgl",
+   "nome": "WebGL"
+  },
+  {
+   "no": "mobile.android",
+   "nome": "Android (Kotlin)"
+  },
+  {
+   "no": "mobile.ios",
+   "nome": "iOS (Swift)"
+  },
+  {
+   "no": "mobile.flutter",
+   "nome": "Flutter"
+  },
+  {
+   "no": "mobile.rn",
+   "nome": "React Native"
+  },
+  {
+   "no": "mobile.mobui",
+   "nome": "Interfaces móveis"
+  },
+  {
+   "no": "mobile.offline",
+   "nome": "Dados offline"
+  },
+  {
+   "no": "mobile.push",
+   "nome": "Notificações push"
+  },
+  {
+   "no": "mobile.sensores",
+   "nome": "Sensores e GPS"
+  },
+  {
+   "no": "mobile.lojas",
+   "nome": "Publicação nas lojas"
+  },
+  {
+   "no": "games.gameloop",
+   "nome": "Game loop"
+  },
+  {
+   "no": "games.render",
+   "nome": "Renderização 3D"
+  },
+  {
+   "no": "games.fisica",
+   "nome": "Física de jogos"
+  },
+  {
+   "no": "games.shaders",
+   "nome": "Shaders"
+  },
+  {
+   "no": "games.unity",
+   "nome": "Unity"
+  },
+  {
+   "no": "games.unreal",
+   "nome": "Unreal"
+  },
+  {
+   "no": "games.godot",
+   "nome": "Godot"
+  },
+  {
+   "no": "games.iajogos",
+   "nome": "IA de jogos"
+  },
+  {
+   "no": "games.multiplayer",
+   "nome": "Multiplayer em rede"
+  },
+  {
+   "no": "games.xr",
+   "nome": "Realidade virtual e aumentada"
+  },
+  {
+   "no": "games.audio",
+   "nome": "Áudio"
+  },
+  {
+   "no": "hw.fisica",
+   "nome": "Física de semicondutores"
+  },
+  {
+   "no": "hw.logicadig",
+   "nome": "Lógica digital"
+  },
+  {
+   "no": "hw.c",
+   "nome": "Linguagem C"
+  },
+  {
+   "no": "hw.arq",
+   "nome": "Arquitetura de computadores"
+  },
+  {
+   "no": "hw.cpp",
+   "nome": "C++"
+  },
+  {
+   "no": "hw.assembly",
+   "nome": "Assembly"
+  },
+  {
+   "no": "hw.fpga",
+   "nome": "FPGA"
+  },
+  {
+   "no": "hw.micro",
+   "nome": "Microcontroladores"
+  },
+  {
+   "no": "hw.arduino",
+   "nome": "Arduino"
+  },
+  {
+   "no": "hw.esp32",
+   "nome": "ESP32"
+  },
+  {
+   "no": "hw.rtos",
+   "nome": "RTOS"
+  },
+  {
+   "no": "hw.iot",
+   "nome": "IoT"
+  },
+  {
+   "no": "hw.mqtt",
+   "nome": "MQTT"
+  },
+  {
+   "no": "hw.robotica",
+   "nome": "Robótica"
+  },
+  {
+   "no": "quantum.qubit",
+   "nome": "Qubits"
+  },
+  {
+   "no": "quantum.superposicao",
+   "nome": "Superposição"
+  },
+  {
+   "no": "quantum.emaranhamento",
+   "nome": "Emaranhamento"
+  },
+  {
+   "no": "quantum.medicao",
+   "nome": "Medição"
+  },
+  {
+   "no": "quantum.portas",
+   "nome": "Portas quânticas"
+  },
+  {
+   "no": "quantum.teleporte",
+   "nome": "Teletransporte quântico"
+  },
+  {
+   "no": "quantum.circuitos",
+   "nome": "Circuitos quânticos"
+  },
+  {
+   "no": "quantum.qiskit",
+   "nome": "Qiskit"
+  },
+  {
+   "no": "quantum.algoritmos",
+   "nome": "Algoritmos quânticos"
+  },
+  {
+   "no": "quantum.correcao",
+   "nome": "Correção de erros quânticos"
+  },
+  {
+   "no": "quantum.qft",
+   "nome": "Transformada de Fourier quântica"
+  },
+  {
+   "no": "quantum.grover",
+   "nome": "Algoritmo de Grover"
+  },
+  {
+   "no": "quantum.simulacao",
+   "nome": "Simulação quântica"
+  },
+  {
+   "no": "quantum.shor",
+   "nome": "Algoritmo de Shor"
+  },
+  {
+   "no": "quantum.hardwareq",
+   "nome": "Hardware quântico"
+  },
+  {
+   "no": "quantum.nisq",
+   "nome": "Era NISQ"
+  },
+  {
+   "no": "cripto.hash",
+   "nome": "Hash"
+  },
+  {
+   "no": "cripto.simetrica",
+   "nome": "Criptografia simétrica (AES)"
+  },
+  {
+   "no": "cripto.assim",
+   "nome": "Chave pública (RSA)"
+  },
+  {
+   "no": "cripto.ecc",
+   "nome": "Curvas elípticas"
+  },
+  {
+   "no": "cripto.troca",
+   "nome": "Troca de chaves (Diffie-Hellman)"
+  },
+  {
+   "no": "cripto.assinatura",
+   "nome": "Assinatura digital"
+  },
+  {
+   "no": "cripto.senhas",
+   "nome": "Armazenar senhas (Argon2)"
+  },
+  {
+   "no": "cripto.pki",
+   "nome": "Certificados e PKI"
+  },
+  {
+   "no": "cripto.zk",
+   "nome": "Provas de conhecimento zero"
+  },
+  {
+   "no": "cripto.blockchain",
+   "nome": "Blockchain"
+  },
+  {
+   "no": "cripto.contratos",
+   "nome": "Contratos inteligentes"
+  },
+  {
+   "no": "cripto.pqc",
+   "nome": "Criptografia pós-quântica"
+  },
+  {
+   "no": "cripto.reticulados",
+   "nome": "Criptografia de reticulados"
+  },
+  {
+   "no": "cripto.kyber",
+   "nome": "ML-KEM (Kyber)"
+  },
+  {
+   "no": "cripto.dilithium",
+   "nome": "ML-DSA (Dilithium)"
+  },
+  {
+   "no": "cripto.falcon",
+   "nome": "FN-DSA (Falcon)"
+  },
+  {
+   "no": "cripto.sphincs",
+   "nome": "SLH-DSA (SPHINCS+)"
+  },
+  {
+   "no": "cripto.hqc",
+   "nome": "HQC"
+  },
+  {
+   "no": "cripto.hibrido",
+   "nome": "TLS híbrido pós-quântico"
+  },
+  {
+   "no": "cyber.engsocial",
+   "nome": "Engenharia social"
+  },
+  {
+   "no": "cyber.lgpd",
+   "nome": "LGPD e privacidade"
+  },
+  {
+   "no": "cyber.segredos",
+   "nome": "Gestão de segredos"
+  },
+  {
+   "no": "cyber.hardening",
+   "nome": "Hardening"
+  },
+  {
+   "no": "cyber.owasp",
+   "nome": "OWASP Top 10"
+  },
+  {
+   "no": "cyber.fw",
+   "nome": "Firewall"
+  },
+  {
+   "no": "cyber.siem",
+   "nome": "SIEM"
+  },
+  {
+   "no": "cyber.iam",
+   "nome": "IAM"
+  },
+  {
+   "no": "cyber.xss",
+   "nome": "XSS"
+  },
+  {
+   "no": "cyber.sqli",
+   "nome": "Injeção de SQL"
+  },
+  {
+   "no": "cyber.ids",
+   "nome": "IDS e IPS"
+  },
+  {
+   "no": "cyber.pentest",
+   "nome": "Pentest"
+  },
+  {
+   "no": "cyber.blueteam",
+   "nome": "Blue team"
+  },
+  {
+   "no": "cyber.forense",
+   "nome": "Forense digital"
+  },
+  {
+   "no": "cyber.redteam",
+   "nome": "Red team"
+  },
+  {
+   "no": "cyber.malware",
+   "nome": "Análise de malware"
+  },
+  {
+   "no": "cyber.zerotrust",
+   "nome": "Zero trust"
+  },
+  {
+   "no": "redes.modelo",
+   "nome": "Modelo OSI e TCP/IP"
+  },
+  {
+   "no": "redes.ip",
+   "nome": "IP e sub-redes"
+  },
+  {
+   "no": "redes.tcp",
+   "nome": "TCP e UDP"
+  },
+  {
+   "no": "redes.switching",
+   "nome": "Switches e VLANs"
+  },
+  {
+   "no": "redes.wifi",
+   "nome": "Wi-Fi"
+  },
+  {
+   "no": "redes.portas",
+   "nome": "Portas"
+  },
+  {
+   "no": "redes.dns",
+   "nome": "DNS"
+  },
+  {
+   "no": "redes.dhcp",
+   "nome": "DHCP"
+  },
+  {
+   "no": "redes.rot",
+   "nome": "Roteamento"
+  },
+  {
+   "no": "redes.ipv6",
+   "nome": "IPv6"
+  },
+  {
+   "no": "redes.tls",
+   "nome": "TLS e HTTPS"
+  },
+  {
+   "no": "redes.nat",
+   "nome": "NAT"
+  },
+  {
+   "no": "redes.lb",
+   "nome": "Balanceadores"
+  },
+  {
+   "no": "redes.vpn",
+   "nome": "VPN"
+  },
+  {
+   "no": "redes.cdn",
+   "nome": "CDN"
+  },
+  {
+   "no": "redes.sdn",
+   "nome": "Redes definidas por software"
+  },
+  {
+   "no": "redes.qkd",
+   "nome": "Distribuição quântica de chaves"
+  },
+  {
+   "no": "devops.cloud",
+   "nome": "Fundamentos de nuvem"
+  },
+  {
+   "no": "devops.cicd",
+   "nome": "CI/CD"
+  },
+  {
+   "no": "devops.containers",
+   "nome": "Containers (Docker)"
+  },
+  {
+   "no": "devops.ansible",
+   "nome": "Ansible"
+  },
+  {
+   "no": "devops.obs",
+   "nome": "Observabilidade"
+  },
+  {
+   "no": "devops.aws",
+   "nome": "AWS"
+  },
+  {
+   "no": "devops.azure",
+   "nome": "Azure"
+  },
+  {
+   "no": "devops.gcp",
+   "nome": "Google Cloud"
+  },
+  {
+   "no": "devops.iac",
+   "nome": "Terraform (IaC)"
+  },
+  {
+   "no": "devops.serverless",
+   "nome": "Serverless"
+  },
+  {
+   "no": "devops.finops",
+   "nome": "Custos de nuvem (FinOps)"
+  },
+  {
+   "no": "devops.k8s",
+   "nome": "Kubernetes"
+  },
+  {
+   "no": "devops.prometheus",
+   "nome": "Prometheus e Grafana"
+  },
+  {
+   "no": "devops.sre",
+   "nome": "SRE"
+  },
+  {
+   "no": "devops.helm",
+   "nome": "Helm"
+  },
+  {
+   "no": "devops.gitops",
+   "nome": "GitOps"
+  },
+  {
+   "no": "linux.terminal",
+   "nome": "Terminal"
+  },
+  {
+   "no": "linux.windows",
+   "nome": "Windows e PowerShell"
+  },
+  {
+   "no": "linux.navegacao",
+   "nome": "Navegação"
+  },
+  {
+   "no": "linux.arquivos",
+   "nome": "Arquivos"
+  },
+  {
+   "no": "linux.pacotes",
+   "nome": "Pacotes"
+  },
+  {
+   "no": "linux.permissoes",
+   "nome": "Permissões"
+  },
+  {
+   "no": "linux.pipes",
+   "nome": "Pipes"
+  },
+  {
+   "no": "linux.editores",
+   "nome": "Editores (vim e nano)"
+  },
+  {
+   "no": "linux.ssh",
+   "nome": "SSH"
+  },
+  {
+   "no": "linux.processos",
+   "nome": "Processos"
+  },
+  {
+   "no": "linux.variaveis",
+   "nome": "Variáveis de ambiente"
+  },
+  {
+   "no": "linux.script",
+   "nome": "Shell script"
+  },
+  {
+   "no": "linux.logs",
+   "nome": "Logs"
+  },
+  {
+   "no": "linux.cron",
+   "nome": "Cron"
+  },
+  {
+   "no": "linux.systemd",
+   "nome": "systemd"
+  },
+  {
+   "no": "linux.so",
+   "nome": "Sistemas operacionais"
+  },
+  {
+   "no": "linux.memoria",
+   "nome": "Memória e escalonamento"
+  },
+  {
+   "no": "linux.kernel",
+   "nome": "Kernel e drivers"
+  },
+  {
+   "no": "back.http",
+   "nome": "HTTP"
+  },
+  {
+   "no": "back.python",
+   "nome": "Python"
+  },
+  {
+   "no": "back.node",
+   "nome": "Node.js"
+  },
+  {
+   "no": "back.csharp",
+   "nome": "C# e .NET"
+  },
+  {
+   "no": "back.java",
+   "nome": "Java"
+  },
+  {
+   "no": "back.go",
+   "nome": "Go"
+  },
+  {
+   "no": "back.rust",
+   "nome": "Rust"
+  },
+  {
+   "no": "back.testes",
+   "nome": "Testes automatizados"
+  },
+  {
+   "no": "back.rest",
+   "nome": "APIs REST"
+  },
+  {
+   "no": "back.websockets",
+   "nome": "WebSockets"
+  },
+  {
+   "no": "back.graphql",
+   "nome": "GraphQL"
+  },
+  {
+   "no": "back.grpc",
+   "nome": "gRPC"
+  },
+  {
+   "no": "back.auth",
+   "nome": "Autenticação"
+  },
+  {
+   "no": "back.filas",
+   "nome": "Mensageria"
+  },
+  {
+   "no": "back.cache",
+   "nome": "Cache"
+  },
+  {
+   "no": "back.oauth",
+   "nome": "OAuth e OpenID"
+  },
+  {
+   "no": "back.orm",
+   "nome": "ORM"
+  },
+  {
+   "no": "arq.solid",
+   "nome": "SOLID"
+  },
+  {
+   "no": "arq.patterns",
+   "nome": "Padrões de projeto"
+  },
+  {
+   "no": "arq.tdd",
+   "nome": "TDD"
+  },
+  {
+   "no": "arq.refatoracao",
+   "nome": "Refatoração"
+  },
+  {
+   "no": "arq.clean",
+   "nome": "Arquitetura limpa"
+  },
+  {
+   "no": "arq.eventos",
+   "nome": "Arquitetura orientada a eventos"
+  },
+  {
+   "no": "arq.escala",
+   "nome": "Escalabilidade"
+  },
+  {
+   "no": "arq.ddd",
+   "nome": "DDD"
+  },
+  {
+   "no": "arq.monolito",
+   "nome": "Monólito modular"
+  },
+  {
+   "no": "arq.cqrs",
+   "nome": "CQRS"
+  },
+  {
+   "no": "arq.distribuidos",
+   "nome": "Sistemas distribuídos"
+  },
+  {
+   "no": "arq.micro",
+   "nome": "Microsserviços"
+  },
+  {
+   "no": "arq.cap",
+   "nome": "Teorema CAP"
+  },
+  {
+   "no": "arq.consenso",
+   "nome": "Consenso (Raft e Paxos)"
+  },
+  {
+   "no": "arq.sysdesign",
+   "nome": "System design"
+  },
+  {
+   "no": "arq.apigw",
+   "nome": "API Gateway"
+  },
+  {
+   "no": "dados.sql",
+   "nome": "SQL"
+  },
+  {
+   "no": "dados.model",
+   "nome": "Modelagem relacional"
+  },
+  {
+   "no": "dados.idx",
+   "nome": "Índices"
+  },
+  {
+   "no": "dados.tx",
+   "nome": "Transações"
+  },
+  {
+   "no": "dados.postgres",
+   "nome": "PostgreSQL"
+  },
+  {
+   "no": "dados.sqlserver",
+   "nome": "SQL Server"
+  },
+  {
+   "no": "dados.sqlite",
+   "nome": "SQLite"
+  },
+  {
+   "no": "dados.etl",
+   "nome": "ETL e pipelines"
+  },
+  {
+   "no": "dados.nosql",
+   "nome": "NoSQL"
+  },
+  {
+   "no": "dados.mongo",
+   "nome": "MongoDB"
+  },
+  {
+   "no": "dados.redis",
+   "nome": "Redis"
+  },
+  {
+   "no": "dados.dw",
+   "nome": "Data warehouse"
+  },
+  {
+   "no": "dados.bigdata",
+   "nome": "Big Data (Spark)"
+  },
+  {
+   "no": "dados.streaming",
+   "nome": "Streaming (Kafka)"
+  },
+  {
+   "no": "dados.vetorial",
+   "nome": "Bancos vetoriais"
+  },
+  {
+   "no": "ml.pandas",
+   "nome": "Análise com Python"
+  },
+  {
+   "no": "ml.viz",
+   "nome": "Visualização de dados"
+  },
+  {
+   "no": "ml.ml",
+   "nome": "Machine learning"
+  },
+  {
+   "no": "ml.regressao",
+   "nome": "Regressão e classificação"
+  },
+  {
+   "no": "ml.arvores",
+   "nome": "Árvores e ensembles"
+  },
+  {
+   "no": "ml.dl",
+   "nome": "Deep learning"
+  },
+  {
+   "no": "ml.rl",
+   "nome": "Aprendizado por reforço"
+  },
+  {
+   "no": "ml.mlops",
+   "nome": "MLOps"
+  },
+  {
+   "no": "ml.cnn",
+   "nome": "Visão computacional"
+  },
+  {
+   "no": "ml.nlp",
+   "nome": "Processamento de linguagem"
+  },
+  {
+   "no": "ml.gpu",
+   "nome": "GPU e CUDA"
+  },
+  {
+   "no": "ml.transformers",
+   "nome": "Transformers"
+  },
+  {
+   "no": "ml.embeddings",
+   "nome": "Embeddings"
+  },
+  {
+   "no": "ml.quantml",
+   "nome": "ML quântico"
+  },
+  {
+   "no": "ia.prompt",
+   "nome": "Pedir bem"
+  },
+  {
+   "no": "ia.aval",
+   "nome": "Avaliar respostas"
+  },
+  {
+   "no": "ia.limites",
+   "nome": "Limites da IA"
+  },
+  {
+   "no": "ia.evals",
+   "nome": "Avaliação de modelos (evals)"
+  },
+  {
+   "no": "ia.llm",
+   "nome": "Como LLMs funcionam"
+  },
+  {
+   "no": "ia.contexto",
+   "nome": "Janela de contexto"
+  },
+  {
+   "no": "ia.tools",
+   "nome": "Uso de ferramentas"
+  },
+  {
+   "no": "ia.multimodal",
+   "nome": "Multimodal"
+  },
+  {
+   "no": "ia.rag",
+   "nome": "RAG"
+  },
+  {
+   "no": "ia.finetune",
+   "nome": "Fine-tuning"
+  },
+  {
+   "no": "ia.mcp",
+   "nome": "MCP"
+  },
+  {
+   "no": "ia.agentes",
+   "nome": "Agentes"
+  },
+  {
+   "no": "ia.segia",
+   "nome": "Segurança em IA (prompt injection)"
+  }
+ ]
+}

@@ -1,0 +1,231 @@
+{
+ "titulo": "Artífice Full Stack da Web",
+ "cargo": "Desenvolvedor full stack pleno (React e Node), rumo a sênior",
+ "retrato": "Você usa a IA como par de programação: pede rascunhos, mas a decisão final de arquitetura e de experiência é sua. Testa no navegador antes de aceitar qualquer coisa.",
+ "brilha": "JavaScript e TypeScript de ponta a ponta, React, APIs REST em Node, SQL e depuração. Você é quem acha o bug.",
+ "explorando": "Infraestrutura (Kubernetes e Terraform), segurança de aplicações e arquitetura de serviços. Também começou em React Native e RAG.",
+ "autonomia": "Em 1.480 mensagens, você questionou a IA 132 vezes, corrigiu 41 e refinou pedidos 58 vezes. Pediu passo a passo 37 vezes, quase sempre em infraestrutura, que é a sua fronteira agora.",
+ "nao_ve": "O que esta leitura não vê: o código que você escreve sem a IA, as revisões de código que você faz para o time e as conversas com o produto.",
+ "estados": {
+  "front.js": {
+   "estado": "dominado",
+   "evidencias": [
+    "Você escreve JavaScript sem pedir à IA; quando ela sugere, você reescreve do seu jeito."
+   ]
+  },
+  "front.ts": {
+   "estado": "dominado",
+   "evidencias": [
+    "Você corrige os tipos que a IA erra e recusa 'any' nas revisões."
+   ]
+  },
+  "front.react": {
+   "estado": "dominado",
+   "evidencias": [
+    "Você decide a estrutura dos componentes e devolve sugestões que quebram o fluxo de estado."
+   ]
+  },
+  "front.html": {
+   "estado": "dominado",
+   "evidencias": [
+    "Estrutura semântica é decisão sua; a IA só completa."
+   ]
+  },
+  "front.css": {
+   "estado": "dominado",
+   "evidencias": [
+    "Você ajusta layout na mão e corrige o CSS gerado quando ele quebra no celular."
+   ]
+  },
+  "front.comp": {
+   "estado": "dominado",
+   "evidencias": [
+    "Você quebra telas em componentes antes de pedir código."
+   ]
+  },
+  "front.fetch": {
+   "estado": "dominado",
+   "evidencias": [
+    "Você trata erro, carregamento e repetição de requisição sem precisar de lembrete."
+   ]
+  },
+  "back.node": {
+   "estado": "dominado",
+   "evidencias": [
+    "Você conduz a API em Node e aponta quando a IA bloqueia o event loop."
+   ]
+  },
+  "back.rest": {
+   "estado": "dominado",
+   "evidencias": [
+    "Você define rotas, códigos de status e contratos antes de pedir implementação."
+   ]
+  },
+  "back.http": {
+   "estado": "dominado",
+   "evidencias": [
+    "Cabeçalhos, cache e CORS: você explica para a IA, não o contrário."
+   ]
+  },
+  "dados.sql": {
+   "estado": "dominado",
+   "evidencias": [
+    "Você escreve as consultas importantes sozinho e reprova JOIN errado."
+   ]
+  },
+  "fund.git": {
+   "estado": "dominado",
+   "evidencias": [
+    "Branches, rebase e resolução de conflito sem ajuda."
+   ]
+  },
+  "fund.debug": {
+   "estado": "dominado",
+   "evidencias": [
+    "Você reproduz o erro, isola a causa e só depois pede ajuda."
+   ]
+  },
+  "ia.aval": {
+   "estado": "dominado",
+   "evidencias": [
+    "Você testa cada resposta e já pegou a IA inventando uma função que não existe."
+   ]
+  },
+  "devops.k8s": {
+   "estado": "treinando",
+   "nivel": 2,
+   "evidencias": [
+    "Primeiro deploy num cluster, seguindo a IA passo a passo."
+   ]
+  },
+  "devops.iac": {
+   "estado": "treinando",
+   "nivel": 1,
+   "evidencias": [
+    "Primeiro contato com Terraform."
+   ]
+  },
+  "arq.micro": {
+   "estado": "treinando",
+   "nivel": 2,
+   "evidencias": [
+    "Você está separando o primeiro serviço do monólito."
+   ]
+  },
+  "arq.clean": {
+   "estado": "treinando",
+   "nivel": 3,
+   "evidencias": [
+    "Você reorganizou um módulo em camadas e entendeu o porquê."
+   ]
+  },
+  "arq.solid": {
+   "estado": "treinando",
+   "nivel": 4,
+   "evidencias": [
+    "Você já aponta quando uma classe faz coisa demais; falta aplicar sem lembrete."
+   ]
+  },
+  "cyber.owasp": {
+   "estado": "treinando",
+   "nivel": 3,
+   "evidencias": [
+    "Você revisou a API com a lista OWASP pela primeira vez."
+   ]
+  },
+  "cyber.xss": {
+   "estado": "treinando",
+   "nivel": 3,
+   "evidencias": [
+    "Você corrigiu um campo que renderizava HTML do usuário."
+   ]
+  },
+  "cyber.sqli": {
+   "estado": "treinando",
+   "nivel": 4,
+   "evidencias": [
+    "Você troca concatenação por parâmetro sem a IA pedir."
+   ]
+  },
+  "dados.tx": {
+   "estado": "treinando",
+   "nivel": 3,
+   "evidencias": [
+    "Você perguntou quando usar transação e aplicou num fluxo de pagamento."
+   ]
+  },
+  "back.filas": {
+   "estado": "treinando",
+   "nivel": 2,
+   "evidencias": [
+    "Primeira fila para envio de e-mails."
+   ]
+  },
+  "mobile.rn": {
+   "estado": "treinando",
+   "nivel": 1,
+   "evidencias": [
+    "Primeiro app de teste em React Native."
+   ]
+  },
+  "front.webperf": {
+   "estado": "treinando",
+   "nivel": 3,
+   "evidencias": [
+    "Você mediu o carregamento e cortou o tamanho do bundle."
+   ]
+  },
+  "front.a11y": {
+   "estado": "treinando",
+   "nivel": 2,
+   "evidencias": [
+    "Você começou a testar as telas só com o teclado."
+   ]
+  },
+  "ia.rag": {
+   "estado": "treinando",
+   "nivel": 2,
+   "evidencias": [
+    "Um protótipo de busca nos documentos do produto."
+   ]
+  },
+  "ia.agentes": {
+   "estado": "treinando",
+   "nivel": 1,
+   "evidencias": [
+    "Primeiros testes com agentes no terminal."
+   ]
+  },
+  "dados.mongo": {
+   "estado": "treinando",
+   "nivel": 2,
+   "evidencias": [
+    "Leitura de uma base legada em MongoDB."
+   ]
+  },
+  "back.graphql": {
+   "estado": "treinando",
+   "nivel": 2,
+   "evidencias": [
+    "Você consumiu uma API GraphQL de um parceiro."
+   ]
+  },
+  "devops.obs": {
+   "estado": "treinando",
+   "nivel": 2,
+   "evidencias": [
+    "Você configurou os primeiros alertas."
+   ]
+  },
+  "linux.script": {
+   "estado": "treinando",
+   "nivel": 3,
+   "evidencias": [
+    "Scripts de deploy simples, já sem roteiro."
+   ]
+  }
+ },
+ "fora_extra": [
+  "Tailwind CSS"
+ ]
+}
