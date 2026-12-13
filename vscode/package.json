@@ -21,11 +21,17 @@
         "command": "skillverse.abrirMapa",
         "title": "Abrir meu mapa",
         "category": "SkillVerse"
+      },
+      {
+        "command": "skillverse.escolherPastas",
+        "title": "Escolher pastas e ler de novo",
+        "category": "SkillVerse"
       }
     ]
   },
   "scripts": {
-    "compile": "node copiar-dados.mjs && tsc -p ."
+    "compile": "node copiar-dados.mjs && tsc -p .",
+    "test": "npm run compile && node --test out/test/mapa.test.js"
   },
   "devDependencies": {
     "@types/node": "^20.14.0",

@@ -15,6 +15,7 @@
   --silver: #c3cbdc;
   --gold: #e3b55b;
   --lit: #6f93ff;
+  --pratica: #5fcf93;
   --display: "Marcellus SC", "Palatino Linotype", Georgia, serif;
   --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
   --mono: "IBM Plex Mono", Consolas, "Courier New", monospace;
@@ -31,7 +32,7 @@ h1 { font-family: var(--display); font-weight: 400; font-size: clamp(30px, 5vw, 
 .stat { display: flex; flex-direction: column; gap: 2px; }
 .stat b { font-family: var(--display); font-weight: 400; font-size: 22px; font-variant-numeric: tabular-nums; }
 .stat span { font-size: 12px; color: var(--muted); letter-spacing: .04em; }
-.stat.gold b { color: var(--gold); } .stat.silver b { color: var(--silver); } .stat.lit b { color: var(--lit); }
+.stat.gold b { color: var(--gold); } .stat.silver b { color: var(--silver); } .stat.lit b { color: var(--lit); } .stat.pratica b { color: var(--pratica); }
 
 .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--deep); }
@@ -62,7 +63,9 @@ aside { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); backg
 aside h2 { font-family: var(--display); font-weight: 400; font-size: 26px; line-height: 1.15; margin: 4px 0 0; text-wrap: balance; }
 aside p { margin: 0; }
 .chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; letter-spacing: .03em; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
-.chip.dominado { color: var(--gold); border-color: var(--gold); } .chip.ia { color: var(--silver); border-color: var(--silver); } .chip.treinando { color: var(--lit); border-color: var(--lit); }
+.chip.dominado { color: var(--gold); border-color: var(--gold); } .chip.ia { color: var(--silver); border-color: var(--silver); } .chip.treinando { color: var(--lit); border-color: var(--lit); } .chip.praticado { color: var(--pratica); border-color: var(--pratica); }
+.gamer { color: var(--gold); font-family: var(--display); font-size: 17px; margin-top: 4px; }
+.sec li button .porque { display: block; font-size: 12px; color: var(--muted); }
 .chip.descoberta { color: var(--night); background: var(--gold); border-color: var(--gold); }
 .sw { width: 10px; height: 10px; border-radius: 50%; flex: none; }
 .sec h3 { margin: 0 0 6px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
@@ -77,7 +80,7 @@ aside p { margin: 0; }
 .legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: var(--muted); }
 .legend div { display: flex; align-items: center; gap: 8px; }
 .dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--fog); }
-.dot.dominado { background: var(--gold); box-shadow: 0 0 6px var(--gold); } .dot.ia { background: var(--silver); } .dot.treinando { background: var(--lit); } .dot.perto { background: transparent; border: 1.5px dashed var(--muted); }
+.dot.dominado { background: var(--gold); box-shadow: 0 0 6px var(--gold); } .dot.ia { background: var(--silver); } .dot.treinando { background: var(--lit); } .dot.praticado { background: var(--pratica); } .dot.perto { background: transparent; border: 1.5px dashed var(--muted); }
 </style>
 
 <div class="wrap">
@@ -268,8 +271,9 @@ aside p { margin: 0; }
   const EVID = (DATA && DATA.evid) || {};
   const FORA = (DATA && DATA.fora) || [];
   const RES = (DATA && DATA.resumo) || {};
-  const ACTIVE = ["dominado", "ia", "treinando"];
-  const STATUS_TXT = { dominado: "Dominado", ia: "Com ajuda da IA", treinando: "Em treinamento", perto: "Ao seu alcance", neblina: "Na neblina", neutro: "" };
+  const GIT = RES.origem === "git"; // leitura feita pela extensão do VS Code: só Git e regras
+  const ACTIVE = ["dominado", "praticado", "ia", "treinando"];
+  const STATUS_TXT = { dominado: "Dominado", praticado: "Praticado", ia: "Com ajuda da IA", treinando: "Em treinamento", perto: "Ao seu alcance", neblina: "Na neblina", neutro: "" };
 
   // ================= Montagem =================
   const A = {}; AREAS.forEach(a => A[a.id] = a);
@@ -375,6 +379,8 @@ aside p { margin: 0; }
     const deps = N[k].deps;
     if (deps.length && deps.every(isActive)) return "perto";
     if (!deps.length && areaVisible(N[k].a)) return "perto";
+    // Na leitura só do Git: se você já usa algo construído sobre este nó, ele está ao seu alcance.
+    if (GIT && mode === "real" && NEIGH[k].next.some(isActive) && areaVisible(N[k].a)) return "perto";
     return "neblina";
   }
 
@@ -410,7 +416,7 @@ aside p { margin: 0; }
 
   // ================= Desenho =================
   const css = getComputedStyle(document.documentElement);
-  const C = {}; ["night", "deep", "raise", "fog", "line", "text", "muted", "silver", "gold", "lit"].forEach(n => C[n] = css.getPropertyValue("--" + n).trim());
+  const C = {}; ["night", "deep", "raise", "fog", "line", "text", "muted", "silver", "gold", "lit", "pratica"].forEach(n => C[n] = css.getPropertyValue("--" + n).trim());
   const FB = css.getPropertyValue("--body"), FD = css.getPropertyValue("--display");
   const GRID = [];
   const ll = (la, lo) => [Math.cos(la * DEG) * Math.sin(lo * DEG), Math.sin(la * DEG), Math.cos(la * DEG) * Math.cos(lo * DEG)];
@@ -521,7 +527,7 @@ aside p { margin: 0; }
         ctx.fillStyle = lg; ctx.beginPath(); ctx.arc(p[0], p[1], rad, 0, Math.PI * 2); ctx.fill();
         if (v === "dominado") { ctx.shadowColor = C.gold; ctx.shadowBlur = 14 * s; ctx.strokeStyle = C.gold; ctx.lineWidth = 3 * s; ctx.stroke(); ctx.shadowBlur = 0;
           ctx.strokeStyle = "rgba(227,181,91,0.45)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(p[0], p[1], rad * 1.3, 0, Math.PI * 2); ctx.stroke(); }
-        else if (v === "ia") { ctx.strokeStyle = C.silver; ctx.lineWidth = 3 * s; ctx.stroke(); }
+        else if (v === "ia" || v === "praticado") { ctx.strokeStyle = v === "ia" ? C.silver : C.pratica; ctx.lineWidth = 3 * s; ctx.stroke(); }
         else { ctx.strokeStyle = C.line; ctx.lineWidth = 3 * s; ctx.stroke(); ctx.strokeStyle = C.silver; ctx.lineCap = "round"; ctx.beginPath(); ctx.arc(p[0], p[1], rad, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (state[k].p || 1) / 5); ctx.stroke(); ctx.lineCap = "butt"; }
       }
       if (k === selN || k === hover) { ctx.strokeStyle = C.lit; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(p[0], p[1], rad * 1.5, 0, Math.PI * 2); ctx.stroke(); }
@@ -530,7 +536,7 @@ aside p { margin: 0; }
         const fs = Math.max(9, Math.round(12.5 * s));
         const lines = v === "neblina" ? ["???"] : N_LABEL[k];
         // prioridade: selecionado/hover > dominado > com a IA > treinando > peso do nó
-        const pri = (k === selN || k === hover ? 1000 : 0) + (hl.has(k) ? 500 : 0) + ({ dominado: 300, ia: 200, treinando: 100 }[v] || 0) + n.deg + r[2];
+        const pri = (k === selN || k === hover ? 1000 : 0) + (hl.has(k) ? 500 : 0) + ({ dominado: 300, praticado: 250, ia: 200, treinando: 100 }[v] || 0) + n.deg + r[2];
         labels.push({ k, x: p[0], y: p[1] + rad + fs * 0.9, fs, lines, v, alpha, pri });
       }
       ctx.globalAlpha = 1;
@@ -560,7 +566,7 @@ aside p { margin: 0; }
   function home() {
     if (mode === "uni") return N[KEYS.reduce((a, b) => N[b].deg > N[a].deg ? b : a)].v;
     const lit = KEYS.filter(isActive);
-    const c = [0, 0, 0]; lit.forEach(k => { const w = state[k].s === "dominado" ? 3 : state[k].s === "ia" ? 2 : 1; c[0] += N[k].v[0] * w; c[1] += N[k].v[1] * w; c[2] += N[k].v[2] * w; });
+    const c = [0, 0, 0]; lit.forEach(k => { const w = state[k].s === "dominado" ? 3 : state[k].s === "ia" || state[k].s === "praticado" ? 2 : 1; c[0] += N[k].v[0] * w; c[1] += N[k].v[1] * w; c[2] += N[k].v[2] * w; });
     return nv(c);
   }
 
@@ -646,7 +652,7 @@ aside p { margin: 0; }
     mode = m; [["mUni", "uni"], ["mReal", "real"], ["mMeu", "meu"]].forEach(([id, v]) => document.getElementById(id).setAttribute("aria-pressed", m === v));
     simBtn.hidden = m !== "meu"; resetState(); simBtn.textContent = "Simular: dominar Permissões";
     tb.textContent = m === "uni" ? "17 áreas, todas ligadas entre si. As linhas tracejadas atravessam de uma área para outra."
-      : m === "real" ? "Seu mapa de verdade, lido das suas sessões no Claude Code. Clique num nó aceso para ver o que a leitura encontrou."
+      : m === "real" ? `Seu mapa de verdade, lido ${GIT ? "dos seus commits no Git" : "das suas sessões no Claude Code"}. Clique num nó aceso para ver o que a leitura encontrou.`
       : "Só aparece o que as habilidades deste perfil já alcançaram. O resto do universo continua escondido.";
     selected = { type: "overview" }; renderLegend(); renderStats(); renderPanel();
   }
@@ -671,21 +677,43 @@ aside p { margin: 0; }
     const st = v === "neutro" ? A[N[k].a].nome : STATUS_TXT[v] + (v === "treinando" ? " " + state[k].p + "/5" : "");
     return `<li><button type="button" data-node="${k}">${mode === "uni" ? sw(N[k].a) : `<span class="dot ${v}"></span>`}<span>${v === "neblina" ? "???" : N[k].nome}</span><span class="st">${st}</span></button></li>`;
   }
+  // Próximos passos: o que está ao alcance, um por área. Primeiro os caminhos novos, do mais ligado ao que
+  // já acendeu para o menos; depois as bases do que você já usa.
+  // Região ainda escondida não é citada pelo nome: descobrir é a recompensa.
+  function proximosPassos() {
+    const opcoes = KEYS.filter(k => vis(k) === "perto" && N[k].deps.length).map(k => {
+      const abre = NEIGH[k].next, sustenta = abre.filter(isActive);
+      const visiveis = abre.filter(x => areaVisible(N[x].a)), surpresa = visiveis.length < abre.length;
+      const ligados = [...NEIGH[k].deps, ...NEIGH[k].bridges].filter(isActive).length;
+      return { k, visiveis, surpresa, sustenta, pontos: ligados * 2 + Math.min(abre.length, 4) + (surpresa ? 2 : 0) - (sustenta.length ? 100 : 0) };
+    }).sort((x, y) => y.pontos - x.pontos);
+    const areas = new Set();
+    return opcoes.filter(o => !areas.has(N[o.k].a) && areas.add(N[o.k].a)).slice(0, 3);
+  }
+  function porque(o) {
+    if (o.sustenta.length) return `é a base de ${o.sustenta.slice(0, 2).map(x => N[x].nome).join(" e ")}, que você já usa`;
+    const partes = [];
+    if (o.visiveis.length) partes.push("abre caminho para " + o.visiveis.slice(0, 2).map(x => N[x].nome).join(" e "));
+    if (o.surpresa) partes.push("leva a uma região ainda escondida");
+    return partes.join(" e ") || "combina com " + N[N[o.k].deps[0]].nome;
+  }
   function renderPanel() {
     const s = selected || { type: "overview" };
     if (s.type === "overview") {
-      const areas = AREAS.filter(a => areaVisible(a.id));
+      const areas = AREAS.filter(a => areaVisible(a.id)), passos = GIT && mode === "real" ? proximosPassos() : [];
       panel.innerHTML = mode === "uni" ? `
         <div><span class="chip">Universo completo</span><h2>Tudo está ligado</h2></div>
         <p>Não existe área isolada. A criptografia pós-quântica nasce da computação quântica e chega no TLS das redes. Os agentes de IA dependem do terminal do Linux. O Front encosta no Back, que encosta nos Dados, que alimentam a IA.</p>
         <div class="sec cols"><h3>Áreas</h3><ul>${areas.map(a => `<li><button type="button" data-area="${a.id}">${sw(a.id)}<span>${a.nome}</span></button></li>`).join("")}</ul></div>
         <p class="note">Nesta versão aparecem os nomes e as ligações. As explicações de cada habilidade entram depois.</p>` : mode === "real" ? `
-        <div><span class="chip">Lido das suas sessões</span><h2>${RES.titulo || "Seu mapa de verdade"}</h2>${RES.cargo ? `<div class="note">No mercado: ${RES.cargo}</div>` : ""}</div>
-        <p>${RES.sessoes || 0} sessões em ${RES.projetos || 0} projetos, lidas só nesta máquina. ${RES.retrato || ""}</p>
+        ${GIT ? `<div><span class="chip">Lido dos seus commits</span><h2>${RES.cargo}</h2><div class="gamer">${RES.titulo}</div></div>
+        <p>Commits seus: ${RES.commits}. Repositórios: ${RES.repos}. Tudo lido só nesta máquina.</p>` : `<div><span class="chip">Lido das suas sessões</span><h2>${RES.titulo || "Seu mapa de verdade"}</h2>${RES.cargo ? `<div class="note">No mercado: ${RES.cargo}</div>` : ""}</div>
+        <p>${RES.sessoes || 0} sessões em ${RES.projetos || 0} projetos, lidas só nesta máquina. ${RES.retrato || ""}</p>`}
+        ${GIT && passos.length ? `<div class="sec"><h3>Próximos passos?</h3><ul>${passos.map(o => `<li><button type="button" data-node="${o.k}"><span class="dot perto"></span><span>${N[o.k].nome}<span class="porque">${porque(o)}</span></span></button></li>`).join("")}</ul></div>` : ""}
         ${RES.brilha ? `<div class="sec"><h3>Onde você brilha</h3><p>${RES.brilha}</p></div>` : ""}
         ${RES.explorando ? `<div class="sec"><h3>Onde você está explorando</h3><p>${RES.explorando}</p></div>` : ""}
         ${RES.autonomia ? `<div class="sec"><h3>Autonomia com a IA</h3><p>${RES.autonomia}</p></div>` : ""}
-        <div class="sec"><h3>Regiões abertas</h3><ul>${areas.map(a => { const ks = Object.keys(N).filter(k => N[k].a === a.id); return `<li><button type="button" data-area="${a.id}"><span class="dot ${ks.some(k => state[k].s === "dominado") ? "dominado" : ks.some(k => state[k].s === "ia") ? "ia" : "treinando"}"></span><span>${a.nome}</span><span class="st">${ks.filter(isActive).length} de ${ks.length}</span></button></li>`; }).join("")}</ul></div>
+        <div class="sec"><h3>Regiões abertas</h3><ul>${areas.map(a => { const ks = Object.keys(N).filter(k => N[k].a === a.id); return `<li><button type="button" data-area="${a.id}"><span class="dot ${ks.some(k => state[k].s === "dominado") ? "dominado" : ks.some(k => state[k].s === "praticado") ? "praticado" : ks.some(k => state[k].s === "ia") ? "ia" : GIT ? "" : "treinando"}"></span><span>${a.nome}</span><span class="st">${ks.filter(isActive).length} de ${ks.length}</span></button></li>`; }).join("")}</ul></div>
         ${FORA.length ? `<div class="callout"><p><b>Fora do mapa:</b> ${FORA.join(", ")}. Ainda não existem no universo; entram como folhas e mundos novos.</p></div>` : ""}
         <p class="note">${RES.nao_ve || "O que esta leitura não vê: tudo o que você faz sem perguntar para a IA."}</p>` : `
         <div><span class="chip">Perfil de exemplo</span><h2>Seu mapa</h2></div>
@@ -727,13 +755,16 @@ aside p { margin: 0; }
       const cross = LINKS.filter(l => l.cross).length;
       el.innerHTML = `<div class="stat"><b>${AREAS.length}</b><span>áreas</span></div><div class="stat"><b>${Object.keys(N).length}</b><span>habilidades</span></div><div class="stat"><b>${LINKS.length}</b><span>ligações</span></div><div class="stat gold"><b>${cross}</b><span>entre áreas</span></div>`;
     } else {
-      const c = { dominado: 0, ia: 0, treinando: 0 }; for (const k in state) if (c[state[k].s] !== undefined) c[state[k].s]++;
-      el.innerHTML = `<div class="stat"><b>${AREAS.filter(a => areaVisible(a.id)).length}</b><span>regiões abertas</span></div><div class="stat gold"><b>${c.dominado}</b><span>dominados</span></div><div class="stat silver"><b>${c.ia}</b><span>com a IA</span></div><div class="stat lit"><b>${c.treinando}</b><span>em treinamento</span></div>`;
+      const c = { dominado: 0, praticado: 0, ia: 0, treinando: 0 }; for (const k in state) if (c[state[k].s] !== undefined) c[state[k].s]++;
+      const regioes = `<div class="stat"><b>${AREAS.filter(a => areaVisible(a.id)).length}</b><span>regiões abertas</span></div>`;
+      el.innerHTML = GIT && mode === "real" ? `${regioes}<div class="stat pratica"><b>${c.praticado}</b><span>praticados</span></div><div class="stat silver"><b>${c.ia}</b><span>com a IA</span></div>`
+        : `${regioes}<div class="stat gold"><b>${c.dominado}</b><span>dominados</span></div><div class="stat silver"><b>${c.ia}</b><span>com a IA</span></div><div class="stat lit"><b>${c.treinando}</b><span>em treinamento</span></div>`;
     }
   }
   function renderLegend() {
     document.getElementById("legend").innerHTML = mode === "uni"
       ? `<div><span class="sw" style="background:var(--muted)"></span>Cor = área</div><div>Linha contínua: dentro da área</div><div>Tracejada: atravessa para outra área</div><div style="color:var(--gold)">Tracejada dourada: ponte entre mundos</div>`
+      : GIT && mode === "real" ? `<div><span class="dot praticado"></span>Praticado: maioria dos commits sem marca de IA</div><div><span class="dot ia"></span>Com a IA: maioria com marca de IA</div><div><span class="dot perto"></span>Ao seu alcance</div><div><span class="dot"></span>Neblina</div>`
       : `<div><span class="dot dominado"></span>Dominado</div><div><span class="dot ia"></span>Com a IA</div><div><span class="dot treinando"></span>Em treinamento</div><div><span class="dot perto"></span>Ao seu alcance</div><div><span class="dot"></span>Neblina</div>`;
   }
 

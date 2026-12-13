@@ -9,7 +9,7 @@ const origem = join(aqui, "..", "plugins", "skillverse", "dados");
 const destino = join(aqui, "dados");
 
 mkdirSync(destino, { recursive: true });
-for (const arquivo of ["universo.html"]) {
+for (const arquivo of ["universo.html", "apelidos.json"]) {
   copyFileSync(join(origem, arquivo), join(destino, arquivo));
   console.log("Copiado:", arquivo);
 }
