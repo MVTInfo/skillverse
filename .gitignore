@@ -5,3 +5,7 @@ __pycache__/
 .DS_Store
 Thumbs.db
 exemplo/mapa.html
+vscode/node_modules/
+vscode/out/
+vscode/dados/
+*.vsix
