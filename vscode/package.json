@@ -1,0 +1,35 @@
+{
+  "name": "skillverse",
+  "displayName": "SkillVerse",
+  "description": "O universo das suas skills, dentro do VS Code.",
+  "version": "0.0.1",
+  "publisher": "mvtinfo",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MVTInfo/skillverse.git",
+    "directory": "vscode"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": ["Visualization", "Education"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "skillverse.abrirMapa",
+        "title": "Abrir meu mapa",
+        "category": "SkillVerse"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "node copiar-dados.mjs && tsc -p ."
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/vscode": "~1.90.0",
+    "typescript": "^5.5.0"
+  }
+}
