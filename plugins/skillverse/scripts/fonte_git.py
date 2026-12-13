@@ -1,4 +1,4 @@
-"""SkillVerse - adaptador do Git.
+"""O adaptador do Git do SkillVerse.
 
 Lê o histórico dos SEUS commits nos repositórios desta máquina e transforma
 em sinais para o universo. Funciona para qualquer dev, com ou sem IA.

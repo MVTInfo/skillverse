@@ -74,7 +74,7 @@ Links diretos no mapa: `mapa.html#modo=uni` abre o universo completo e `mapa.htm
 plugins/skillverse/
 ├── .claude-plugin/plugin.json      nome, versão e descrição do plugin
 ├── commands/mapa.md                o comando /skillverse:mapa (instruções para o Claude)
-├── scripts/coletor.py              SkillVerse: lê e mascara os transcripts, gera os sinais
+├── scripts/coletor.py              Coletor: lê e mascara os transcripts, gera os sinais
 ├── scripts/fonte_git.py            adaptador do Git: seus commits viram sinais
 ├── scripts/gerar.py                junta sinais + avaliação e gera o mapa
 └── dados/

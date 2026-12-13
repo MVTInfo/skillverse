@@ -1,4 +1,4 @@
-"""SkillVerse - o coletor local do SkillVerse (o motor por dentro).
+"""O coletor local do SkillVerse (o motor por dentro).
 
 Lê os transcripts do Claude Code que ficam NESTA máquina (~/.claude/projects),
 mascara segredos e grava dois arquivos na pasta de saída (padrão ~/.skillverse):
@@ -69,7 +69,7 @@ def compilar_apelidos():
 
 
 def main():
-    ap = argparse.ArgumentParser(description="SkillVerse, o coletor local do SkillVerse")
+    ap = argparse.ArgumentParser(description="O coletor local do SkillVerse")
     ap.add_argument("--origem", default=os.path.expanduser("~/.claude/projects"))
     ap.add_argument("--saida", default=os.path.expanduser("~/.skillverse"))
     ap.add_argument("--excluir", nargs="*", default=[], help="pedaços do nome de projetos que não devem ser lidos")
